@@ -2,23 +2,28 @@
 Only fetches days it doesn't have yet, so it is safe to run daily. No API key needed.
   python collect_nba.py 2026-10-20"""
 from concurrent.futures import ThreadPoolExecutor
-import sys, os, re, csv, time, json, unicodedata, datetime as dt, urllib.request, urllib.parse, urllib.error
+import threading, sys, os, re, csv, time, json, unicodedata, datetime as dt, urllib.request, urllib.parse, urllib.error
 K = 'https://external-api.kalshi.com/trade-api/v2'
 E = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba'
 SERIES = dict(PTS='KXNBAPTS', REB='KXNBAREB', AST='KXNBAAST', FG3='KXNBA3PT')   # check names at kalshi.com if a stat returns 0
 OC = ['date','event','name','stat','line','over_cost','under_cost','width','price_time','result']
 SC = ['date','game','tip','player_id','name','team','home','spread','total','MIN','PTS','REB','AST','FG3']
 
+RATE, LOCK, NEXT = 10, threading.Lock(), [0.]      # Kalshi calls per second, shared by every thread
+def pace():
+    with LOCK: t = max(NEXT[0], time.monotonic()); NEXT[0] = t+1/RATE
+    time.sleep(max(0, t-time.monotonic()))
 def get(url, **q):
     if q: url += '?' + urllib.parse.urlencode(q)
-    for n in range(6):
+    for n in range(9):
+        if url.startswith(K): pace()
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'edge-finder'}), timeout=30) as r: return json.load(r)
         except urllib.error.HTTPError as e:
-            if e.code not in (429,500,502,503) or n == 5: raise
+            if e.code not in (429,500,502,503) or n == 8: raise
         except (urllib.error.URLError, TimeoutError):
-            if n == 5: raise
-        time.sleep(2**n)
+            if n == 8: raise
+        time.sleep(min(2**n, 30))
 def norm(s):
     s = unicodedata.normalize('NFKD', s).encode('ascii','ignore').decode().lower()
     s = re.sub(r"[^a-z ]", '', s.replace('-', ' ')); return re.sub(r'\s+(jr|sr|ii|iii|iv)$', '', s.strip())
@@ -100,6 +105,7 @@ def chunk(days):
             for i in range(0, len(live), 80):
                 for x in get(K+'/markets/candlesticks', market_tickers=','.join(live[i:i+80]), start_ts=tip-7200, end_ts=tip, period_interval=1).get('markets', []): cs[x['market_ticker']] = x['candlesticks']
         def one(w): return w[0]['ticker'], get(f"{K}/historical/markets/{w[0]['ticker']}/candlesticks", start_ts=w[2]-1800, end_ts=w[2], period_interval=1).get('candlesticks', [])
+        print(stat, sum(w[0]['_old'] for w in want), 'archive price histories to fetch', flush=True)
         with ThreadPoolExecutor(6) as ex: cs.update(ex.map(one, [w for w in want if w[0]['_old']]))
         best = {}
         for m, name, tip in want:                          # several strikes per player: keep the one closest to a coin flip
