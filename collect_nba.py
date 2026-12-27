@@ -1,6 +1,7 @@
 """Builds data/odds.csv (Kalshi price just before tip) and data/stats.csv (ESPN box scores).
 Only fetches days it doesn't have yet, so it is safe to run daily. No API key needed.
   python collect_nba.py 2026-10-20"""
+from concurrent.futures import ThreadPoolExecutor
 import sys, os, re, csv, time, json, unicodedata, datetime as dt, urllib.request, urllib.parse, urllib.error
 K = 'https://external-api.kalshi.com/trade-api/v2'
 E = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba'
@@ -47,22 +48,26 @@ def espn_day(day):
                         total=pc.get('overUnder') or '', MIN=v['MIN'], PTS=v['PTS'], REB=v['REB'], AST=v['AST'], FG3=v['3PT'].split('-')[0]))
     return out
 
+ARCH = {}
 def markets(series, days):
     """Settled markets, live tier then archive, for the wanted days."""
-    out = {}; t0 = int(dt.datetime.combine(min(days), dt.time(), dt.timezone.utc).timestamp())
-    tiers = [('/markets', dict(status='settled', min_settled_ts=t0))]
+    out = {}; t0, t1 = (int(dt.datetime.combine(d, dt.time(), dt.timezone.utc).timestamp()) for d in (min(days), max(days)+dt.timedelta(4)))
+    tiers = [('/markets', dict(status='settled', min_settled_ts=t0, max_settled_ts=t1))]
     if t0 < ts(get(K+'/historical/cutoff')['market_settled_ts']): tiers.append(('/historical/markets', {}))   # archive only when needed
     for path, q in tiers:
-        cur = ''
-        while True:
+        old = path != '/markets'; cur = ''; ms = ARCH.get(series, []) if old else []
+        while not (old and series in ARCH):                # the archive can't be filtered by date, so read it once per run
             r = get(K+path, series_ticker=series, limit=1000, **q, **({'cursor':cur} if cur else {}))
-            for m in r.get('markets', []):
+            ms += r.get('markets', []); cur = r.get('cursor')
+            if not cur: break
+        if old: ARCH[series] = ms
+        print(path, series, len(ms), flush=True)
+        if True:
+            for m in ms:
                 x = re.search(r'-(\d\d)([A-Z]{3})(\d\d)', m['event_ticker'])
                 if not x or m.get('floor_strike') is None or m.get('result') not in ('yes','no'): continue
                 d = dt.datetime.strptime(''.join(x.groups()).title(), '%y%b%d').date()
                 if d in days: m['_d'] = d; m['_old'] = path != '/markets'; out.setdefault(m['ticker'], m)
-            cur = r.get('cursor'); n = len(r.get('markets', [])); print(path, series, n, flush=True)
-            if not cur: break
     return list(out.values())
 def quote(cs, tip):
     """Last two-sided quote strictly before tip."""
@@ -72,11 +77,15 @@ def quote(cs, tip):
         if b and a and 0 < float(b) < float(a) < 1: return float(b), float(a), c['end_period_ts']
 
 def main(start):
-    os.makedirs('data', exist_ok=True); stats, odds = load('data/stats.csv'), load('data/odds.csv')
+    os.makedirs('data', exist_ok=True)
     seen = set(open('data/days.txt').read().split()) if os.path.exists('data/days.txt') else set()
     end = dt.datetime.now(dt.timezone.utc).date() - dt.timedelta(days=2)     # let box scores and settlements finish
     days = [d for d in (start+dt.timedelta(n) for n in range((end-start).days+1)) if d.isoformat() not in seen]
-    if not days: print('Nothing new.'); return
+    if not days: print('Nothing new.')
+    for i in range(0, len(days), 7): chunk(days[i:i+7])     # saved weekly, so a timeout loses little
+def chunk(days):
+    stats, odds = load('data/stats.csv'), load('data/odds.csv')
+    print(days[0], 'to', days[-1], flush=True)
     new = [r for d in days for r in espn_day(d)]
     tips = {(r['date'], norm(r['name'])): ts(r['tip']) for r in new}; miss = {}
     for stat, ser in SERIES.items():
@@ -90,8 +99,8 @@ def main(start):
             live = [w[0]['ticker'] for w in want if w[2]==tip and not w[0]['_old']]
             for i in range(0, len(live), 80):
                 for x in get(K+'/markets/candlesticks', market_tickers=','.join(live[i:i+80]), start_ts=tip-7200, end_ts=tip, period_interval=1).get('markets', []): cs[x['market_ticker']] = x['candlesticks']
-            for w in want:
-                if w[2]==tip and w[0]['_old']: cs[w[0]['ticker']] = get(f"{K}/historical/markets/{w[0]['ticker']}/candlesticks", start_ts=tip-7200, end_ts=tip, period_interval=1).get('candlesticks', [])
+        def one(w): return w[0]['ticker'], get(f"{K}/historical/markets/{w[0]['ticker']}/candlesticks", start_ts=w[2]-1800, end_ts=w[2], period_interval=1).get('candlesticks', [])
+        with ThreadPoolExecutor(6) as ex: cs.update(ex.map(one, [w for w in want if w[0]['_old']]))
         best = {}
         for m, name, tip in want:                          # several strikes per player: keep the one closest to a coin flip
             q = quote(cs.get(m['ticker'], []), tip)
@@ -104,6 +113,6 @@ def main(start):
     save('data/stats.csv', SC, stats+new); save('data/odds.csv', OC, odds)
     # a player listed but absent from the box score usually did not play
     save('data/unmatched.csv', ['date','name'], load('data/unmatched.csv')+[dict(date=k[0], name=v) for k, v in sorted(miss.items())])
-    if new: open('data/days.txt','a').write('\n'.join(d.isoformat() for d in days)+'\n')
+    open('data/days.txt','a').write('\n'.join(d.isoformat() for d in days)+'\n')
     print(len(new), 'player-games;', len(miss), 'names with props but no box score (see data/unmatched.csv)')
 if __name__ == '__main__': main(dt.date.fromisoformat(sys.argv[1] if len(sys.argv) > 1 else '2026-10-20'))
