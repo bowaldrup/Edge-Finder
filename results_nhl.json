@@ -75,6 +75,20 @@
     "heavy favorite (65%+ to win)",
     "opponent lost last by 3+"
    ],
+   "defs": [
+    [
+     "heavy favorite (65%+ to win)",
+     "imp",
+     ">=",
+     0.65
+    ],
+    [
+     "opponent lost last by 3+",
+     "last_o",
+     "<=",
+     -3.0
+    ]
+   ],
    "n1": 199,
    "roi1": 0.05202500894665718,
    "n2": 66,
@@ -140,6 +154,20 @@
    "rule": [
     "favorite (55%+ to win)",
     "opponent won last by 3+"
+   ],
+   "defs": [
+    [
+     "favorite (55%+ to win)",
+     "imp",
+     ">=",
+     0.55
+    ],
+    [
+     "opponent won last by 3+",
+     "last_o",
+     ">=",
+     3.0
+    ]
    ],
    "n1": 334,
    "roi1": 0.07593069970607758,
@@ -207,6 +235,20 @@
     "favorite (55%+ to win)",
     "opponent on no rest day"
    ],
+   "defs": [
+    [
+     "favorite (55%+ to win)",
+     "imp",
+     ">=",
+     0.55
+    ],
+    [
+     "opponent on no rest day",
+     "rest_o",
+     "==",
+     0.0
+    ]
+   ],
    "n1": 413,
    "roi1": 0.053264062851667404,
    "n2": 238,
@@ -272,6 +314,20 @@
    "rule": [
     "opponent won last by 3+",
     "opponent on no rest day"
+   ],
+   "defs": [
+    [
+     "opponent won last by 3+",
+     "last_o",
+     ">=",
+     3.0
+    ],
+    [
+     "opponent on no rest day",
+     "rest_o",
+     "==",
+     0.0
+    ]
    ],
    "n1": 163,
    "roi1": 0.07642096281051636,

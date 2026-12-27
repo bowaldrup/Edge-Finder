@@ -95,6 +95,20 @@
     "line 8.5+ below both teams' average",
     "total 217 or lower"
    ],
+   "defs": [
+    [
+     "line 8.5+ below both teams' average",
+     "gap",
+     "<=",
+     -8.5
+    ],
+    [
+     "total 217 or lower",
+     "tl",
+     "<=",
+     217.0
+    ]
+   ],
    "n1": 278,
    "roi1": 0.05112500116229057,
    "n2": 112,

@@ -1,0 +1,920 @@
+{
+ "nhl": [
+  {
+   "id": "nhl-1",
+   "market": "Moneyline",
+   "rule": [
+    "heavy favorite (65%+ to win)",
+    "opponent lost last by 3+"
+   ],
+   "defs": [
+    [
+     "heavy favorite (65%+ to win)",
+     "imp",
+     ">=",
+     0.65
+    ],
+    [
+     "opponent lost last by 3+",
+     "last_o",
+     "<=",
+     -3.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.17457351088523865
+  },
+  {
+   "id": "nhl-2",
+   "market": "Moneyline",
+   "rule": [
+    "favorite (55%+ to win)",
+    "opponent won last by 3+"
+   ],
+   "defs": [
+    [
+     "favorite (55%+ to win)",
+     "imp",
+     ">=",
+     0.55
+    ],
+    [
+     "opponent won last by 3+",
+     "last_o",
+     ">=",
+     3.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.03157266229391098
+  },
+  {
+   "id": "nhl-3",
+   "market": "Moneyline",
+   "rule": [
+    "favorite (55%+ to win)",
+    "opponent on no rest day"
+   ],
+   "defs": [
+    [
+     "favorite (55%+ to win)",
+     "imp",
+     ">=",
+     0.55
+    ],
+    [
+     "opponent on no rest day",
+     "rest_o",
+     "==",
+     0.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.0020491420291364193
+  },
+  {
+   "id": "nhl-4",
+   "market": "Moneyline",
+   "rule": [
+    "opponent won last by 3+",
+    "opponent on no rest day"
+   ],
+   "defs": [
+    [
+     "opponent won last by 3+",
+     "last_o",
+     ">=",
+     3.0
+    ],
+    [
+     "opponent on no rest day",
+     "rest_o",
+     "==",
+     0.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.06000680476427078
+  }
+ ],
+ "nba": [
+  {
+   "id": "nba-1",
+   "market": "Over",
+   "rule": [
+    "line 8.5+ below both teams' average",
+    "total 217 or lower"
+   ],
+   "defs": [
+    [
+     "line 8.5+ below both teams' average",
+     "gap",
+     "<=",
+     -8.5
+    ],
+    [
+     "total 217 or lower",
+     "tl",
+     "<=",
+     217.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.05622311681509018
+  }
+ ],
+ "mlb": [
+  {
+   "id": "mlb-1",
+   "market": "Moneyline",
+   "rule": [
+    "underdog (45% or less to win)",
+    "opponent cold (last 10 avg -1.5)"
+   ],
+   "defs": [
+    [
+     "underdog (45% or less to win)",
+     "imp",
+     "<=",
+     0.45
+    ],
+    [
+     "opponent cold (last 10 avg -1.5)",
+     "form_o",
+     "<=",
+     -1.5
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.11462859809398651
+  },
+  {
+   "id": "mlb-2",
+   "market": "Run line",
+   "rule": [
+    "opponent hot (last 10 avg +1.5)",
+    "early season (first 15%)"
+   ],
+   "defs": [
+    [
+     "opponent hot (last 10 avg +1.5)",
+     "form_o",
+     ">=",
+     1.5
+    ],
+    [
+     "early season (first 15%)",
+     "gn",
+     "<=",
+     25.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.17354853451251984
+  },
+  {
+   "id": "mlb-3",
+   "market": "Under",
+   "rule": [
+    "road team won last by 4+",
+    "line 0.5+ above both teams' average"
+   ],
+   "defs": [
+    [
+     "road team won last by 4+",
+     "last_o",
+     ">=",
+     4.0
+    ],
+    [
+     "line 0.5+ above both teams' average",
+     "gap",
+     ">=",
+     0.5
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.08555199950933456
+  }
+ ],
+ "cfb": [],
+ "cbb": [
+  {
+   "id": "cbb-1",
+   "market": "Spread",
+   "rule": [
+    "heavy favorite (65%+ to win)",
+    "postseason"
+   ],
+   "defs": [
+    [
+     "heavy favorite (65%+ to win)",
+     "imp",
+     ">=",
+     0.65
+    ],
+    [
+     "postseason",
+     "post",
+     "==",
+     1.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.08613786846399307
+  },
+  {
+   "id": "cbb-2",
+   "market": "Over",
+   "rule": [
+    "road team hot (last 5 avg +11)",
+    "home team lost 3+ straight"
+   ],
+   "defs": [
+    [
+     "road team hot (last 5 avg +11)",
+     "form_o",
+     ">=",
+     11.0
+    ],
+    [
+     "home team lost 3+ straight",
+     "streak",
+     "<=",
+     -3.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.08885786682367325
+  },
+  {
+   "id": "cbb-3",
+   "market": "Moneyline",
+   "rule": [
+    "opponent lost 3+ straight",
+    "2+ fewer rest days than opponent"
+   ],
+   "defs": [
+    [
+     "opponent lost 3+ straight",
+     "streak_o",
+     "<=",
+     -3.0
+    ],
+    [
+     "2+ fewer rest days than opponent",
+     "restdiff",
+     "<=",
+     -2.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.0034979337360709906
+  },
+  {
+   "id": "cbb-4",
+   "market": "Over",
+   "rule": [
+    "close game (neither side over 55%)",
+    "line 6.5+ below both teams' average"
+   ],
+   "defs": [
+    [
+     "close game (neither side over 55%)",
+     "favp",
+     "<=",
+     0.55
+    ],
+    [
+     "line 6.5+ below both teams' average",
+     "gap",
+     "<=",
+     -6.5
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.0009039777214638889
+  }
+ ],
+ "soccer": [
+  {
+   "id": "soccer-1",
+   "market": "Over",
+   "rule": [
+    "home team won last by 2+",
+    "road team won 3+ straight"
+   ],
+   "defs": [
+    [
+     "home team won last by 2+",
+     "last",
+     ">=",
+     2.0
+    ],
+    [
+     "road team won 3+ straight",
+     "streak_o",
+     ">=",
+     3.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.06789474934339523
+  },
+  {
+   "id": "soccer-2",
+   "market": "Draw",
+   "rule": [
+    "close game (neither side over 55%)",
+    "road team lost 3+ straight"
+   ],
+   "defs": [
+    [
+     "close game (neither side over 55%)",
+     "favp",
+     "<=",
+     0.55
+    ],
+    [
+     "road team lost 3+ straight",
+     "streak_o",
+     "<=",
+     -3.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.29760870337486267
+  },
+  {
+   "id": "soccer-3",
+   "market": "Draw",
+   "rule": [
+    "road team lost last by 2+",
+    "road team lost 3+ straight"
+   ],
+   "defs": [
+    [
+     "road team lost last by 2+",
+     "last_o",
+     "<=",
+     -2.0
+    ],
+    [
+     "road team lost 3+ straight",
+     "streak_o",
+     "<=",
+     -3.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.05631285533308983
+  }
+ ],
+ "nfl": [
+  {
+   "id": "nfl-1",
+   "market": "Under",
+   "rule": [
+    "home team lost last by 14+",
+    "outdoors"
+   ],
+   "defs": [
+    [
+     "home team lost last by 14+",
+     "last",
+     "<=",
+     -14.0
+    ],
+    [
+     "outdoors",
+     "indoor",
+     "==",
+     0.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.030538128688931465
+  },
+  {
+   "id": "nfl-2",
+   "market": "Moneyline",
+   "rule": [
+    "better record by .250+",
+    "indoors"
+   ],
+   "defs": [
+    [
+     "better record by .250+",
+     "windiff",
+     ">=",
+     0.25
+    ],
+    [
+     "indoors",
+     "indoor",
+     "==",
+     1.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.06942722946405411
+  },
+  {
+   "id": "nfl-3",
+   "market": "Over",
+   "rule": [
+    "total 41 or lower",
+    "home favorite of 3+"
+   ],
+   "defs": [
+    [
+     "total 41 or lower",
+     "tl",
+     "<=",
+     41.0
+    ],
+    [
+     "home favorite of 3+",
+     "homefav",
+     ">=",
+     3.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.02974279783666134
+  },
+  {
+   "id": "nfl-4",
+   "market": "Spread",
+   "rule": [
+    "3+ more rest days than opponent",
+    "total 41 or lower"
+   ],
+   "defs": [
+    [
+     "3+ more rest days than opponent",
+     "restdiff",
+     ">=",
+     3.0
+    ],
+    [
+     "total 41 or lower",
+     "tl",
+     "<=",
+     41.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.17975667119026184
+  },
+  {
+   "id": "nfl-5",
+   "market": "Over",
+   "rule": [
+    "total 41 or lower",
+    "road team lost last by 14+"
+   ],
+   "defs": [
+    [
+     "total 41 or lower",
+     "tl",
+     "<=",
+     41.0
+    ],
+    [
+     "road team lost last by 14+",
+     "last_o",
+     "<=",
+     -14.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.04581619054079056
+  },
+  {
+   "id": "nfl-6",
+   "market": "Over",
+   "rule": [
+    "road team cold (last 3 avg -7)",
+    "indoors"
+   ],
+   "defs": [
+    [
+     "road team cold (last 3 avg -7)",
+     "form_o",
+     "<=",
+     -7.0
+    ],
+    [
+     "indoors",
+     "indoor",
+     "==",
+     1.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.04918384179472923
+  },
+  {
+   "id": "nfl-7",
+   "market": "Over",
+   "rule": [
+    "total 41 or lower",
+    "non-division game"
+   ],
+   "defs": [
+    [
+     "total 41 or lower",
+     "tl",
+     "<=",
+     41.0
+    ],
+    [
+     "non-division game",
+     "div_game",
+     "==",
+     0.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.01765919104218483
+  },
+  {
+   "id": "nfl-8",
+   "market": "Over",
+   "rule": [
+    "total 41 or lower",
+    "home team hot (last 3 avg +7)"
+   ],
+   "defs": [
+    [
+     "total 41 or lower",
+     "tl",
+     "<=",
+     41.0
+    ],
+    [
+     "home team hot (last 3 avg +7)",
+     "form",
+     ">=",
+     7.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.13965420424938202
+  },
+  {
+   "id": "nfl-9",
+   "market": "Spread",
+   "rule": [
+    "3+ more rest days than opponent",
+    "cold: last 3 avg margin -7 or worse"
+   ],
+   "defs": [
+    [
+     "3+ more rest days than opponent",
+     "restdiff",
+     ">=",
+     3.0
+    ],
+    [
+     "cold: last 3 avg margin -7 or worse",
+     "form",
+     "<=",
+     -7.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.17549096047878265
+  },
+  {
+   "id": "nfl-10",
+   "market": "Under",
+   "rule": [
+    "spread under 3",
+    "home team lost last by 14+"
+   ],
+   "defs": [
+    [
+     "spread under 3",
+     "bigspread",
+     "<=",
+     2.5
+    ],
+    [
+     "home team lost last by 14+",
+     "last",
+     "<=",
+     -14.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.09852323681116104
+  },
+  {
+   "id": "nfl-11",
+   "market": "Spread",
+   "rule": [
+    "10+ days rest",
+    "cold: last 3 avg margin -7 or worse"
+   ],
+   "defs": [
+    [
+     "10+ days rest",
+     "rest",
+     ">=",
+     10.0
+    ],
+    [
+     "cold: last 3 avg margin -7 or worse",
+     "form",
+     "<=",
+     -7.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.11709413677453995
+  },
+  {
+   "id": "nfl-12",
+   "market": "Spread",
+   "rule": [
+    "10+ days rest",
+    "total 41 or lower"
+   ],
+   "defs": [
+    [
+     "10+ days rest",
+     "rest",
+     ">=",
+     10.0
+    ],
+    [
+     "total 41 or lower",
+     "tl",
+     "<=",
+     41.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.12271188944578171
+  },
+  {
+   "id": "nfl-13",
+   "market": "Spread",
+   "rule": [
+    "covered none of last 3",
+    "worse record by .250+"
+   ],
+   "defs": [
+    [
+     "covered none of last 3",
+     "cov3",
+     "==",
+     0.0
+    ],
+    [
+     "worse record by .250+",
+     "windiff",
+     "<=",
+     -0.25
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.05160410702228546
+  },
+  {
+   "id": "nfl-14",
+   "market": "Moneyline",
+   "rule": [
+    "at home",
+    "opponent won last by 14+"
+   ],
+   "defs": [
+    [
+     "at home",
+     "home",
+     "==",
+     1.0
+    ],
+    [
+     "opponent won last by 14+",
+     "last_o",
+     ">=",
+     14.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.036755580455064774
+  },
+  {
+   "id": "nfl-15",
+   "market": "Moneyline",
+   "rule": [
+    "on the road",
+    "10+ days rest"
+   ],
+   "defs": [
+    [
+     "on the road",
+     "home",
+     "==",
+     0.0
+    ],
+    [
+     "10+ days rest",
+     "rest",
+     ">=",
+     10.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.06020403280854225
+  },
+  {
+   "id": "nfl-16",
+   "market": "Under",
+   "rule": [
+    "home team cold (last 3 avg -7)",
+    "a new starting QB"
+   ],
+   "defs": [
+    [
+     "home team cold (last 3 avg -7)",
+     "form",
+     "<=",
+     -7.0
+    ],
+    [
+     "a new starting QB",
+     "anynewqb",
+     "==",
+     1.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.030472172424197197
+  },
+  {
+   "id": "nfl-17",
+   "market": "Over",
+   "rule": [
+    "line 4+ above both teams' average"
+   ],
+   "defs": [
+    [
+     "line 4+ above both teams' average",
+     "gap",
+     ">=",
+     4.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.06566403061151505
+  },
+  {
+   "id": "nfl-18",
+   "market": "Moneyline",
+   "rule": [
+    "opponent has new starting QB",
+    "outdoors"
+   ],
+   "defs": [
+    [
+     "opponent has new starting QB",
+     "newqb_o",
+     "==",
+     1.0
+    ],
+    [
+     "outdoors",
+     "indoor",
+     "==",
+     0.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.012834206223487854
+  },
+  {
+   "id": "nfl-19",
+   "market": "Over",
+   "rule": [
+    "total 41 or lower",
+    "a new starting QB"
+   ],
+   "defs": [
+    [
+     "total 41 or lower",
+     "tl",
+     "<=",
+     41.0
+    ],
+    [
+     "a new starting QB",
+     "anynewqb",
+     "==",
+     1.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.027593763545155525
+  },
+  {
+   "id": "nfl-20",
+   "market": "Spread",
+   "rule": [
+    "opponent won last by 14+",
+    "weeks 1-4"
+   ],
+   "defs": [
+    [
+     "opponent won last by 14+",
+     "last_o",
+     ">=",
+     14.0
+    ],
+    [
+     "weeks 1-4",
+     "week",
+     "<=",
+     4.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.06578542292118073
+  },
+  {
+   "id": "nfl-21",
+   "market": "Under",
+   "rule": [
+    "total 48+",
+    "road team hot (last 3 avg +7)"
+   ],
+   "defs": [
+    [
+     "total 48+",
+     "tl",
+     ">=",
+     48.0
+    ],
+    [
+     "road team hot (last 3 avg +7)",
+     "form_o",
+     ">=",
+     7.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.025623999536037445
+  },
+  {
+   "id": "nfl-22",
+   "market": "Moneyline",
+   "rule": [
+    "opponent won last by 14+",
+    "weeks 1-4"
+   ],
+   "defs": [
+    [
+     "opponent won last by 14+",
+     "last_o",
+     ">=",
+     14.0
+    ],
+    [
+     "weeks 1-4",
+     "week",
+     "<=",
+     4.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.01809374801814556
+  },
+  {
+   "id": "nfl-23",
+   "market": "Under",
+   "rule": [
+    "road favorite of 3+",
+    "night game"
+   ],
+   "defs": [
+    [
+     "road favorite of 3+",
+     "homefav",
+     "<=",
+     -3.0
+    ],
+    [
+     "night game",
+     "night_game",
+     "==",
+     1.0
+    ]
+   ],
+   "since": "2026-12-27",
+   "back": 0.012052333913743496
+  }
+ ]
+}

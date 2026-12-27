@@ -1,15 +1,17 @@
 """Same test as run_nfl.py for any team sport: python run_games.py nhl"""
 import json, os, sys, numpy as np, pandas as pd
 from engine import *
+import tracker
 SIMS = 300
 CFG = {  # name of the spread bet, games in "form", rest situations worth testing
  'nba':('Spread',10,(0,3)), 'nhl':('Puck line',10,(0,3)), 'mlb':('Run line',10,()), 'cfb':('Spread',3,(12,)), 'cbb':('Spread',5,(1,6)), 'soccer':(None,5,(2,7))}
-def run(s, d, nx=None):
+def run(s, d, nx=None, track=False):
     spn, nf, rests = CFG[s]; soc = s == 'soccer'
     d = pd.concat([d, nx]) if nx is not None and len(nx) else d.copy()
     for c in ['hs','as','line','h_sp','a_sp','h_ml','a_ml','tl','ov','un','o_h','o_d','o_a','neutral','post']:
         d[c] = pd.to_numeric(d[c], errors='coerce') if c in d else np.nan
     if 'start' not in d: d['start'] = d.date
+    d['start_utc'] = d.start; d['start'] = d.start.fillna(d.date); d['gid'] = d.home+'|'+d.away+'|'+d.season.astype(int).astype(str) if soc else d.id.astype(str) if 'id' in d else d.index.astype(str)
     d = d.sort_values(['date','start']).reset_index(drop=True)
     if soc: d['tl'] = 2.5
     else:
@@ -91,16 +93,17 @@ def run(s, d, nx=None):
             if len(u):
                 for _, x in u[np.logical_and.reduce([c.mask(u) for c in co])].iterrows():
                     y = d.loc[x.g]; b = x.payout; w.append(dict(day=y.date, game=f'{y.away} at {y.home}', market=p['name'], team=x.team, line=float(x.line), tl=float(x.tl), price=int(round(b*100 if b>=1 else -100/b))))
-            leads.append(dict(market=p['name'], rule=[c.label for c in co], n1=int(n1[i]), roi1=float(p1[i]/n1[i]), n2=int(n2[i]), roi2=float(p2[i]/n2[i]), w=int((r>0).sum()), l=int((r<0).sum()), t=float(r.mean()/r.std()*len(r)**.5), seasons=[[int(a),round(float(z['sum']),2),int(z['count'])] for a,z in by.iterrows()], up=w))
+            leads.append(dict(market=p['name'], rule=[c.label for c in co], defs=[[c.label,c.feat,c.op,float(c.val)] for c in co], n1=int(n1[i]), roi1=float(p1[i]/n1[i]), n2=int(n2[i]), roi2=float(p2[i]/n2[i]), w=int((r>0).sum()), l=int((r<0).sum()), t=float(r.mean()/r.std()*len(r)**.5), seasons=[[int(a),round(float(z['sum']),2),int(z['count'])] for a,z in by.iterrows()], up=w))
     leads.sort(key=lambda l: -l['t']); watch = []; dup = set()
     for l in leads:
         for w in l.pop('up'):
             k = (w['day'],w['game'],w['market'],w['team'] if w['market'] not in ('Over','Under','Draw') else '')
             if k not in dup: dup.add(k); watch.append(w)
+    if track: tracker.log(s, leads, {p['name']: p['up'] for p in P}, d, ahead=int(soc))
     pl = d[d.hs.notna() & d.ph.notna()]
     res = dict(base=base, ideas=sum(len(p['ideas']) for p in P), real=R, fake=F.mean(0).tolist(), pge=(F>=R).mean(0).tolist(), hist=np.bincount(F[:,3]).tolist(), sims=SIMS, leads=leads, watch=watch, last=pl.date.max(), first=pl.date.min(), games=len(pl), split=split)
     print(s, 'games', len(pl), 'ideas', res['ideas'], 'real', R, 'luck', F.mean(0).round(1), {k:(v['bets'],round(v['roi'],3),round(v['hold'],3)) for k,v in base.items()}); return res
 if __name__ == '__main__':
     s = sys.argv[1]; f = f'data/{s}.csv'; n = f'data/{s}_next.csv'
     if not os.path.exists(f): sys.exit(f'No {f}. Run the collector first.')
-    json.dump(run(s, pd.read_csv(f), pd.read_csv(n) if os.path.exists(n) else None), open('results_nbagames.json' if s=='nba' else f'results_{s}.json','w'), indent=1)
+    json.dump(run(s, pd.read_csv(f), pd.read_csv(n) if os.path.exists(n) else None, track=True), open('results_nbagames.json' if s=='nba' else f'results_{s}.json','w'), indent=1)

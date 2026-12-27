@@ -1,5 +1,6 @@
 import json, sys, numpy as np, pandas as pd
 from engine import *
+import tracker
 SPLIT = 2020      # search 2006-2019, hide 2020 onward (about the last third)
 SIMS = 1000
 d = pd.read_csv('data/games.csv', low_memory=False)
@@ -98,7 +99,7 @@ for p,(f,(n1,p1,n2,p2)) in zip(P, real):
     for i in f[3]:
         co=p['ideas'][i]['conds']; m=p['ideas'][i]['mask']&p['graded']; r=p['ret'][m]
         by=pd.Series(r).groupby(t.season[m].values).agg(['sum','count'])
-        L_=dict(market=p['name'], rule=[c.label for c in co], n1=int(n1[i]), roi1=float(p1[i]/n1[i]), n2=int(n2[i]), roi2=float(p2[i]/n2[i]),
+        L_=dict(market=p['name'], rule=[c.label for c in co], defs=[[c.label,c.feat,c.op,float(c.val)] for c in co], n1=int(n1[i]), roi1=float(p1[i]/n1[i]), n2=int(n2[i]), roi2=float(p2[i]/n2[i]),
             w=int((r>0).sum()), l=int((r<0).sum()), t=float(r.mean()/r.std()*len(r)**.5), seasons=[[int(a),round(float(b['sum']),2),int(b['count'])] for a,b in by.iterrows()])
         leads.append(L_); u=p['up']
         if len(u):
@@ -107,6 +108,9 @@ for p,(f,(n1,p1,n2,p2)) in zip(P, real):
 order=sorted(range(len(leads)), key=lambda i:-leads[i]['t']); inv={o:i for i,o in enumerate(order)}
 for w in watch: w['lead']=inv[w['lead']]
 leads=[leads[i] for i in order]
+d['gid']=d.game_id; d['date']=d.gameday; d['home']=d.home_team; d['away']=d.away_team
+d['start_utc']=pd.to_datetime(d.gameday+' '+d.gametime.fillna('13:00')).dt.tz_localize('America/New_York').map(lambda x: x.tz_convert('UTC').isoformat())
+tracker.log('nfl', leads, {p['name']: p['up'] for p in P}, d)
 q=d[d.played&d.season.ge(2006)]
 json.dump(dict(base=base, ideas=sum(len(p['ideas']) for p in P), real=R, fake=F.mean(0).tolist(), pge=(F>=R).mean(0).tolist(), hist=np.bincount(F[:,3]).tolist(), sims=SIMS, leads=leads, watch=watch, last=q.gameday.max(), games=int(len(q)), split=SPLIT), open('results.json','w'), indent=1)
 for l in leads: print(l['market'],l['rule'],l['n1'],round(l['roi1'],3),l['n2'],round(l['roi2'],3),round(l['t'],2))

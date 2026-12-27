@@ -6,5 +6,6 @@ sport() { n=$1; shift; echo "== $n"; ( set -eo pipefail; for c in "$@"; do timeo
 sport nfl "curl -fsSL -o data/games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv" "python run_nfl.py"
 sport soccer "python collect_soccer.py" "python run_games.py soccer"
 for s in nhl nba mlb cfb cbb; do sport $s "python collect_espn.py $s" "python run_games.py $s"; done
-T=170m sport nbaprops "python collect_nba.py 2026-10-20" "python run_nba.py"
+sport tracker "python tracker.py"
+[ "$GITHUB_REF_NAME" = tracker ] || T=170m sport nbaprops "python collect_nba.py 2026-10-20" "python run_nba.py"
 [ -z "$fail" ] || { echo "Failed:$fail"; exit 1; }

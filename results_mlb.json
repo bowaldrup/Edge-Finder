@@ -81,6 +81,20 @@
     "underdog (45% or less to win)",
     "opponent cold (last 10 avg -1.5)"
    ],
+   "defs": [
+    [
+     "underdog (45% or less to win)",
+     "imp",
+     "<=",
+     0.45
+    ],
+    [
+     "opponent cold (last 10 avg -1.5)",
+     "form_o",
+     "<=",
+     -1.5
+    ]
+   ],
    "n1": 408,
    "roi1": 0.07475490868091583,
    "n2": 175,
@@ -142,6 +156,20 @@
     "opponent hot (last 10 avg +1.5)",
     "early season (first 15%)"
    ],
+   "defs": [
+    [
+     "opponent hot (last 10 avg +1.5)",
+     "form_o",
+     ">=",
+     1.5
+    ],
+    [
+     "early season (first 15%)",
+     "gn",
+     "<=",
+     25.0
+    ]
+   ],
    "n1": 213,
    "roi1": 0.07953382283449173,
    "n2": 70,
@@ -177,6 +205,20 @@
    "rule": [
     "road team won last by 4+",
     "line 0.5+ above both teams' average"
+   ],
+   "defs": [
+    [
+     "road team won last by 4+",
+     "last_o",
+     ">=",
+     4.0
+    ],
+    [
+     "line 0.5+ above both teams' average",
+     "gap",
+     ">=",
+     0.5
+    ]
    ],
    "n1": 204,
    "roi1": 0.06865370273590088,

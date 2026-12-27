@@ -2,7 +2,7 @@ name: Daily edge check
 on:
   workflow_dispatch: {}
   schedule: [{cron: '23 13 * * *'}]
-  push: {branches: [more-sports]}
+  push: {branches: [more-sports, tracker]}
 permissions: {contents: write}
 concurrency: edge-${{ github.ref }}
 jobs:

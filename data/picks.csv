@@ -1,0 +1,8 @@
+angle,sport,game_id,date,start,game,home,away,market,side,line,odds,fair,book,logged,status,profit,close_line,close_odds,beat
+nhl-2,nhl,401893009,2026-12-27,2026-12-28T00:00:00+00:00,BOS at NJ,NJ,BOS,Moneyline,NJ,,1.5051,0.6369,Draft Kings,2026-12-27T23:38+00:00,open,,,,
+nhl-3,nhl,401893009,2026-12-27,2026-12-28T00:00:00+00:00,BOS at NJ,NJ,BOS,Moneyline,NJ,,1.5051,0.6369,Draft Kings,2026-12-27T23:38+00:00,open,,,,
+nhl-3,nhl,401893010,2026-12-27,2026-12-28T00:00:00+00:00,OTT at NYI,NYI,OTT,Moneyline,OTT,,1.5051,0.6369,Draft Kings,2026-12-27T23:38+00:00,open,,,,
+nhl-4,nhl,401893009,2026-12-27,2026-12-28T00:00:00+00:00,BOS at NJ,NJ,BOS,Moneyline,NJ,,1.5051,0.6369,Draft Kings,2026-12-27T23:38+00:00,open,,,,
+nfl-13,nfl,2026_16_JAX_DAL,2026-12-27,2026-12-28T01:20:00+00:00,JAX at DAL,DAL,JAX,Spread,DAL,-3.0,1.9804,0.4826,,2026-12-27T23:39+00:00,open,,,,
+nfl-17,nfl,2026_16_JAX_DAL,2026-12-27,2026-12-28T01:20:00+00:00,JAX at DAL,DAL,JAX,Over,Over,56.5,1.8772,0.5098,,2026-12-27T23:39+00:00,open,,,,
+nfl-23,nfl,2026_16_JAX_DAL,2026-12-27,2026-12-28T01:20:00+00:00,JAX at DAL,DAL,JAX,Under,Under,56.5,1.9524,0.4902,,2026-12-27T23:39+00:00,open,,,,

@@ -19,6 +19,10 @@ Searches betting angles, then tries to kill every one it finds. The page shows h
 
 `daily.sh` runs all of it. Each sport's output is in `logs/`.
 
+## Tracker
+
+`tracker.html` is a forward test. The surviving angles were locked in `data/angles.json` on day one. Each daily run logs today's matching picks to `data/picks.csv` before the games start, then grades them the next day. Don't edit either file; to start over, delete both.
+
 ## Notes
 
 - ESPN's feed has no manual and can change anytime, so everything pulled is saved in `data/`.

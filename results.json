@@ -154,6 +154,20 @@
     "home team lost last by 14+",
     "outdoors"
    ],
+   "defs": [
+    [
+     "home team lost last by 14+",
+     "last",
+     "<=",
+     -14.0
+    ],
+    [
+     "outdoors",
+     "indoor",
+     "==",
+     0.0
+    ]
+   ],
    "n1": 477,
    "roi1": 0.11164193600416183,
    "n2": 215,
@@ -274,6 +288,20 @@
    "rule": [
     "better record by .250+",
     "indoors"
+   ],
+   "defs": [
+    [
+     "better record by .250+",
+     "windiff",
+     ">=",
+     0.25
+    ],
+    [
+     "indoors",
+     "indoor",
+     "==",
+     1.0
+    ]
    ],
    "n1": 336,
    "roi1": 0.06282749772071838,
@@ -396,6 +424,20 @@
     "total 41 or lower",
     "home favorite of 3+"
    ],
+   "defs": [
+    [
+     "total 41 or lower",
+     "tl",
+     "<=",
+     41.0
+    ],
+    [
+     "home favorite of 3+",
+     "homefav",
+     ">=",
+     3.0
+    ]
+   ],
    "n1": 540,
    "roi1": 0.07452717423439026,
    "n2": 166,
@@ -516,6 +558,20 @@
    "rule": [
     "3+ more rest days than opponent",
     "total 41 or lower"
+   ],
+   "defs": [
+    [
+     "3+ more rest days than opponent",
+     "restdiff",
+     ">=",
+     3.0
+    ],
+    [
+     "total 41 or lower",
+     "tl",
+     "<=",
+     41.0
+    ]
    ],
    "n1": 191,
    "roi1": 0.0773656889796257,
@@ -638,6 +694,20 @@
     "total 41 or lower",
     "road team lost last by 14+"
    ],
+   "defs": [
+    [
+     "total 41 or lower",
+     "tl",
+     "<=",
+     41.0
+    ],
+    [
+     "road team lost last by 14+",
+     "last_o",
+     "<=",
+     -14.0
+    ]
+   ],
    "n1": 155,
    "roi1": 0.13143980503082275,
    "n2": 66,
@@ -758,6 +828,20 @@
    "rule": [
     "road team cold (last 3 avg -7)",
     "indoors"
+   ],
+   "defs": [
+    [
+     "road team cold (last 3 avg -7)",
+     "form_o",
+     "<=",
+     -7.0
+    ],
+    [
+     "indoors",
+     "indoor",
+     "==",
+     1.0
+    ]
    ],
    "n1": 150,
    "roi1": 0.1291334480047226,
@@ -880,6 +964,20 @@
     "total 41 or lower",
     "non-division game"
    ],
+   "defs": [
+    [
+     "total 41 or lower",
+     "tl",
+     "<=",
+     41.0
+    ],
+    [
+     "non-division game",
+     "div_game",
+     "==",
+     0.0
+    ]
+   ],
    "n1": 621,
    "roi1": 0.06484037637710571,
    "n2": 209,
@@ -1000,6 +1098,20 @@
    "rule": [
     "total 41 or lower",
     "home team hot (last 3 avg +7)"
+   ],
+   "defs": [
+    [
+     "total 41 or lower",
+     "tl",
+     "<=",
+     41.0
+    ],
+    [
+     "home team hot (last 3 avg +7)",
+     "form",
+     ">=",
+     7.0
+    ]
    ],
    "n1": 181,
    "roi1": 0.08689415454864502,
@@ -1122,6 +1234,20 @@
     "3+ more rest days than opponent",
     "cold: last 3 avg margin -7 or worse"
    ],
+   "defs": [
+    [
+     "3+ more rest days than opponent",
+     "restdiff",
+     ">=",
+     3.0
+    ],
+    [
+     "cold: last 3 avg margin -7 or worse",
+     "form",
+     "<=",
+     -7.0
+    ]
+   ],
    "n1": 167,
    "roi1": 0.05522650480270386,
    "n2": 72,
@@ -1242,6 +1368,20 @@
    "rule": [
     "spread under 3",
     "home team lost last by 14+"
+   ],
+   "defs": [
+    [
+     "spread under 3",
+     "bigspread",
+     "<=",
+     2.5
+    ],
+    [
+     "home team lost last by 14+",
+     "last",
+     "<=",
+     -14.0
+    ]
    ],
    "n1": 152,
    "roi1": 0.0804702565073967,
@@ -1364,6 +1504,20 @@
     "10+ days rest",
     "cold: last 3 avg margin -7 or worse"
    ],
+   "defs": [
+    [
+     "10+ days rest",
+     "rest",
+     ">=",
+     10.0
+    ],
+    [
+     "cold: last 3 avg margin -7 or worse",
+     "form",
+     "<=",
+     -7.0
+    ]
+   ],
    "n1": 179,
    "roi1": 0.061495158821344376,
    "n2": 86,
@@ -1484,6 +1638,20 @@
    "rule": [
     "10+ days rest",
     "total 41 or lower"
+   ],
+   "defs": [
+    [
+     "10+ days rest",
+     "rest",
+     ">=",
+     10.0
+    ],
+    [
+     "total 41 or lower",
+     "tl",
+     "<=",
+     41.0
+    ]
    ],
    "n1": 205,
    "roi1": 0.06342772394418716,
@@ -1606,6 +1774,20 @@
     "covered none of last 3",
     "worse record by .250+"
    ],
+   "defs": [
+    [
+     "covered none of last 3",
+     "cov3",
+     "==",
+     0.0
+    ],
+    [
+     "worse record by .250+",
+     "windiff",
+     "<=",
+     -0.25
+    ]
+   ],
    "n1": 277,
    "roi1": 0.06763271242380142,
    "n2": 133,
@@ -1726,6 +1908,20 @@
    "rule": [
     "at home",
     "opponent won last by 14+"
+   ],
+   "defs": [
+    [
+     "at home",
+     "home",
+     "==",
+     1.0
+    ],
+    [
+     "opponent won last by 14+",
+     "last_o",
+     ">=",
+     14.0
+    ]
    ],
    "n1": 676,
    "roi1": 0.05208862945437431,
@@ -1848,6 +2044,20 @@
     "on the road",
     "10+ days rest"
    ],
+   "defs": [
+    [
+     "on the road",
+     "home",
+     "==",
+     0.0
+    ],
+    [
+     "10+ days rest",
+     "rest",
+     ">=",
+     10.0
+    ]
+   ],
    "n1": 467,
    "roi1": 0.05942399799823761,
    "n2": 241,
@@ -1969,6 +2179,20 @@
     "home team cold (last 3 avg -7)",
     "a new starting QB"
    ],
+   "defs": [
+    [
+     "home team cold (last 3 avg -7)",
+     "form",
+     "<=",
+     -7.0
+    ],
+    [
+     "a new starting QB",
+     "anynewqb",
+     "==",
+     1.0
+    ]
+   ],
    "n1": 168,
    "roi1": 0.0815763995051384,
    "n2": 116,
@@ -2088,6 +2312,14 @@
    "market": "Over",
    "rule": [
     "line 4+ above both teams' average"
+   ],
+   "defs": [
+    [
+     "line 4+ above both teams' average",
+     "gap",
+     ">=",
+     4.0
+    ]
    ],
    "n1": 196,
    "roi1": 0.053958117961883545,
@@ -2210,6 +2442,20 @@
     "opponent has new starting QB",
     "outdoors"
    ],
+   "defs": [
+    [
+     "opponent has new starting QB",
+     "newqb_o",
+     "==",
+     1.0
+    ],
+    [
+     "outdoors",
+     "indoor",
+     "==",
+     0.0
+    ]
+   ],
    "n1": 476,
    "roi1": 0.05329461768269539,
    "n2": 281,
@@ -2330,6 +2576,20 @@
    "rule": [
     "total 41 or lower",
     "a new starting QB"
+   ],
+   "defs": [
+    [
+     "total 41 or lower",
+     "tl",
+     "<=",
+     41.0
+    ],
+    [
+     "a new starting QB",
+     "anynewqb",
+     "==",
+     1.0
+    ]
    ],
    "n1": 236,
    "roi1": 0.06455664336681366,
@@ -2452,6 +2712,20 @@
     "opponent won last by 14+",
     "weeks 1-4"
    ],
+   "defs": [
+    [
+     "opponent won last by 14+",
+     "last_o",
+     ">=",
+     14.0
+    ],
+    [
+     "weeks 1-4",
+     "week",
+     "<=",
+     4.0
+    ]
+   ],
    "n1": 176,
    "roi1": 0.05235452577471733,
    "n2": 112,
@@ -2567,6 +2841,20 @@
    "rule": [
     "total 48+",
     "road team hot (last 3 avg +7)"
+   ],
+   "defs": [
+    [
+     "total 48+",
+     "tl",
+     ">=",
+     48.0
+    ],
+    [
+     "road team hot (last 3 avg +7)",
+     "form_o",
+     ">=",
+     7.0
+    ]
    ],
    "n1": 215,
    "roi1": 0.05821940302848816,
@@ -2689,6 +2977,20 @@
     "opponent won last by 14+",
     "weeks 1-4"
    ],
+   "defs": [
+    [
+     "opponent won last by 14+",
+     "last_o",
+     ">=",
+     14.0
+    ],
+    [
+     "weeks 1-4",
+     "week",
+     "<=",
+     4.0
+    ]
+   ],
    "n1": 182,
    "roi1": 0.07593297213315964,
    "n2": 113,
@@ -2804,6 +3106,20 @@
    "rule": [
     "road favorite of 3+",
     "night game"
+   ],
+   "defs": [
+    [
+     "road favorite of 3+",
+     "homefav",
+     "<=",
+     -3.0
+    ],
+    [
+     "night game",
+     "night_game",
+     "==",
+     1.0
+    ]
    ],
    "n1": 168,
    "roi1": 0.05851055309176445,

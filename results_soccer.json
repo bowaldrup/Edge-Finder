@@ -73,6 +73,20 @@
     "home team won last by 2+",
     "road team won 3+ straight"
    ],
+   "defs": [
+    [
+     "home team won last by 2+",
+     "last",
+     ">=",
+     2.0
+    ],
+    [
+     "road team won 3+ straight",
+     "streak_o",
+     ">=",
+     3.0
+    ]
+   ],
    "n1": 176,
    "roi1": 0.12437500804662704,
    "n2": 95,
@@ -239,6 +253,20 @@
     "close game (neither side over 55%)",
     "road team lost 3+ straight"
    ],
+   "defs": [
+    [
+     "close game (neither side over 55%)",
+     "favp",
+     "<=",
+     0.55
+    ],
+    [
+     "road team lost 3+ straight",
+     "streak_o",
+     "<=",
+     -3.0
+    ]
+   ],
    "n1": 182,
    "roi1": 0.0664835050702095,
    "n2": 92,
@@ -404,6 +432,20 @@
    "rule": [
     "road team lost last by 2+",
     "road team lost 3+ straight"
+   ],
+   "defs": [
+    [
+     "road team lost last by 2+",
+     "last_o",
+     "<=",
+     -2.0
+    ],
+    [
+     "road team lost 3+ straight",
+     "streak_o",
+     "<=",
+     -3.0
+    ]
    ],
    "n1": 386,
    "roi1": 0.07155440002679825,

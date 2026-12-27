@@ -100,6 +100,20 @@
     "heavy favorite (65%+ to win)",
     "postseason"
    ],
+   "defs": [
+    [
+     "heavy favorite (65%+ to win)",
+     "imp",
+     ">=",
+     0.65
+    ],
+    [
+     "postseason",
+     "post",
+     "==",
+     1.0
+    ]
+   ],
    "n1": 153,
    "roi1": 0.1358170360326767,
    "n2": 67,
@@ -145,6 +159,20 @@
    "rule": [
     "road team hot (last 5 avg +11)",
     "home team lost 3+ straight"
+   ],
+   "defs": [
+    [
+     "road team hot (last 5 avg +11)",
+     "form_o",
+     ">=",
+     11.0
+    ],
+    [
+     "home team lost 3+ straight",
+     "streak",
+     "<=",
+     -3.0
+    ]
    ],
    "n1": 170,
    "roi1": 0.06529293954372406,
@@ -197,6 +225,20 @@
     "opponent lost 3+ straight",
     "2+ fewer rest days than opponent"
    ],
+   "defs": [
+    [
+     "opponent lost 3+ straight",
+     "streak_o",
+     "<=",
+     -3.0
+    ],
+    [
+     "2+ fewer rest days than opponent",
+     "restdiff",
+     "<=",
+     -2.0
+    ]
+   ],
    "n1": 331,
    "roi1": 0.0852966457605362,
    "n2": 198,
@@ -247,6 +289,20 @@
    "rule": [
     "close game (neither side over 55%)",
     "line 6.5+ below both teams' average"
+   ],
+   "defs": [
+    [
+     "close game (neither side over 55%)",
+     "favp",
+     "<=",
+     0.55
+    ],
+    [
+     "line 6.5+ below both teams' average",
+     "gap",
+     "<=",
+     -6.5
+    ]
    ],
    "n1": 212,
    "roi1": 0.06774846464395523,
