@@ -11,15 +11,18 @@ Searches betting angles, then tries to kill every one it finds. The page shows h
 ## Run it on a computer
 
     pip install numpy pandas
-    python run_nfl.py            # needs data/games.csv from nflverse/nfldata
-    python collect_nba.py 2026-10-20
-    python run_nba.py
+    python collect_espn.py nhl && python run_games.py nhl     # also nba, mlb, cfb, cbb
+    python collect_soccer.py && python run_games.py soccer
+    python run_nfl.py                                         # needs data/games.csv from nflverse/nfldata
+    python collect_nba.py 2026-10-20 && python run_nba.py     # NBA player props
     python page.py
 
-## Status
+`daily.sh` runs all of it. Each sport's output is in `logs/`.
 
-- NFL: run on real odds, 2006 to 2026.
-- NBA props: tested only against made-up data. The Kalshi and ESPN calls have not been run live. The first run may need a fix, most likely the four series names at the top of `collect_nba.py`.
+## Notes
+
+- ESPN's feed has no manual and can change anytime, so everything pulled is saved in `data/`.
+- Angles are general (price, form, rest, streaks, totals). Starting pitchers, goalies and injuries are not included.
 - `data/unmatched.csv` lists props whose player had no box score.
 
 The rules (150+ bets, 5% return, hide the last third) are at the top of `engine.py` and `run_nfl.py`. Changing them after seeing results brings the luck back in.
