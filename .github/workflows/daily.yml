@@ -1,0 +1,25 @@
+name: Daily edge check
+on: {workflow_dispatch: {}, schedule: [{cron: '23 13 * * *'}]}
+permissions: {contents: write}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install numpy pandas
+      - run: mkdir -p data && curl -fsSL -o data/games.csv https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv
+      - run: python run_nfl.py
+      - name: NBA props
+        id: nba
+        continue-on-error: true
+        run: python collect_nba.py 2026-10-20 && python run_nba.py
+      - run: python page.py
+      - if: always()
+        run: |
+          git config user.name edge-bot; git config user.email edge-bot@users.noreply.github.com
+          git add -A; git commit -m "Daily run" || exit 0; git push
+      - if: steps.nba.outcome == 'failure'
+        run: echo "NBA step failed, open its log above" && exit 1

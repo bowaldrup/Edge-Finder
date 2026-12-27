@@ -1,0 +1,62 @@
+"""Turns results.json / results_nba.json into index.html / nba.html."""
+import json, os, html
+e=html.escape
+def money(x): return f'{x*100:+.1f}%'.replace('-','−')
+def build(src, out, sport, unit, old, new, notes, nav):
+    r=json.load(open(src)); real,fake=r['real'],r['fake']; n=real[3]; lk=round(fake[3]); p=r['pge'][3]
+    if p>.2: verdict=f'{n} {sport} angles survived. Luck alone leaves {lk}.'; sub='That is no evidence of an edge. Treat every angle below as something to paper track, not a bet.'
+    elif p>.05: verdict=f'{n} {sport} angles survived. Luck alone leaves {lk}.'; sub='Slightly better than luck, but not convincing yet. Keep paper tracking.'
+    else: verdict=f'{n} {sport} angles survived, more than luck’s {lk}.'; sub=f'Some may be real, but expect around {lk} of them to be luck. Paper track before betting.'
+    mx=max(real[0],fake[0],1)
+    st=[('Looked like an edge','Made 5% or more on 150+ bets, '+old),('Won on hidden games','Still made money, '+new),('Survived a nudge','Moved each cutoff up and down'),('Survived losing its best','Best team or player out, best day out')]
+    fun=''.join(f'<li><div><b>{a}</b><small>{b}</small></div><div class=bars><p><i style="width:{real[k]/mx*84:.1f}%"></i><b>{real[k]}</b></p><p class=f><i style="width:{fake[k]/mx*84:.1f}%"></i><span>{fake[k]:.0f}</span></p></div></li>' for k,(a,b) in enumerate(st))
+    h=r['hist']; bw=5 if len(h)>40 else 1; H=[sum(h[i:i+bw]) for i in range(0,len(h),bw)]
+    while len(H)>1 and H[-1]<=r['sims']*.002: H[-2]+=H.pop()
+    hm=max(H); hist=''.join(f'<i class="{"me" if min(n//bw,len(H)-1)==i else ""}" style="height:{max(v/hm*100,1):.1f}%" title="{i*bw} to {i*bw+bw-1} survivors: {v} runs"></i>' for i,v in enumerate(H))
+    more=round(p*100)
+    base=''.join(f'<li><b>{money(v["roi"])}</b><span>every {k.lower()}<small>{v["bets"]:,} bets</small></span></li>' for k,v in r['base'].items())
+    rows=''
+    for i,l in enumerate(r['leads']):
+        m=max(abs(s[1]) for s in l['seasons']) or 1
+        sp=''.join(f'<i class="{"d" if s[1]<0 else ""}" style="--h:{abs(s[1])/m*50:.0f}%" title="{s[0]}: {s[1]:+.1f} units on {s[2]} bets"></i>' for s in l['seasons'])
+        rows+=f'<li data-m="{l["market"]}"><div><b>{e(l["market"])}: {e(", ".join(l["rule"]))}</b><small>{l["w"]}–{l["l"]} overall</small></div><p><b>{money(l["roi1"])}</b><small>{l["n1"]} bets, searched</small></p><p><b>{money(l["roi2"])}</b><small>{l["n2"]} bets, hidden</small></p><div class=sp aria-hidden=true>{sp}</div></li>'
+    mk=[m for m in r['base'] if any(l['market']==m for l in r['leads'])]
+    btn=''.join(f'<button id="f{i}" data-f="{m}" aria-pressed="{"true" if i==0 else "false"}">{m}</button>' for i,m in enumerate(['All']+mk))
+    w=''
+    if r['watch']:
+        by={}
+        for x in r['watch']: by.setdefault((x['day'],x['game']),[]).append(x)
+        for (d,g),xs in sorted(by.items()):
+            t=[]
+            for x in xs:
+                pr=f'{x["price"]:+d}'.replace('-','−'); ln=-x['line']
+                t.append((f'{x["market"]} {x["tl"]:g}' if x['market'] in('Over','Under') else f'{x["team"]} '+('to win' if x['market']=='Moneyline' else f'{ln:+g}'.replace('-','−')))+f' ({pr})')
+            sides={x['market'] for x in xs}; cl={'Over','Under'}<=sides or any(len({x['team'] for x in xs if x['market']==q})>1 for q in('Spread','Moneyline'))
+            w+=f'<li><b>{e(g)}</b><small>{d}</small><span>{e(", ".join(t))}</span>{"<em>Angles disagree</em>" if cl else ""}</li>'
+        w=f'<section class=wk><div class=in><h2>Upcoming games that match</h2><p>For paper tracking only. Lines are as of the last data pull; some games may have started. Where angles land on opposite sides of the same game, that is what noise looks like.</p><ul>{w}</ul></div></section>'
+    doc=f'''<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>{sport} edge finder</title>
+<meta name="claude:search" content="Backtest report for {sport} betting angles. Shows how many ideas survive each check compared with fake seasons where no edge exists, then lists every surviving angle with its return on searched and hidden games. Sky blue, white and orange sports report look.">
+<link rel=stylesheet href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@600&display=swap">
+<style>:root{{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#eaf3fb);--mut:light-dark(#4c5d73,#a3b6ca);--sky:light-dark(#4fb3e8,#12507a);--soft:light-dark(#e3f3fc,#12253a);--or:#ff7a1a;--ln:light-dark(#d3dfe9,#24394f)}}
+:root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}*{{box-sizing:border-box;min-width:0}}
+body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}}h1,h2{{font-family:Outfit,system-ui,sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}}h1{{font-size:clamp(32px,6vw,52px);max-width:17ch}}h2{{font-size:28px}}
+.in{{max-width:1080px;margin:auto;padding:40px 20px}}ul{{list-style:none;margin:0;padding:0}}small{{display:block;font-size:13px;color:var(--mut)}}p{{max-width:66ch}}a{{color:inherit}}</style></head><body>
+<style>.top{{background:var(--sky)}}.top .in{{padding-bottom:32px}}.top p{{font-size:18px;margin:14px 0 0}}.fn{{background:var(--bg);border-radius:14px;padding:8px 18px;margin-top:26px}}.key{{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;padding:10px 0}}.key i{{display:inline-block;width:12px;height:12px;margin-right:6px;background:var(--or)}}.key span+span i{{background:var(--mut)}}
+.fn li{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:14px;padding:12px 0;border-top:1px solid var(--ln);align-items:center}}.bars p{{display:flex;align-items:center;gap:8px;margin:0;font-size:16px;line-height:1.35}}.bars i{{height:16px;background:var(--or);flex:none}}.bars .f i{{background:var(--mut)}}@media(max-width:480px){{.fn li{{grid-template-columns:minmax(0,1fr);gap:6px}}}}</style>
+<header class=top><div class=in>{nav}<h1>{verdict}</h1><p>{sub}</p><div class=fn><div class=key><span><i></i>Real games</span><span><i></i>Fake seasons with no edge, average of {r["sims"]:,}</span></div><ul>{fun}</ul></div><p>{r["ideas"]:,} ideas tested on {r["games"]:,} games, through {r["last"]}.</p></div></header>
+<style>.two{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:40px}}.hi{{display:flex;align-items:flex-end;gap:2px;height:170px;margin-top:20px;border-bottom:1px solid var(--mut)}}.hi i{{flex:1;background:var(--sky)}}.hi .me{{background:var(--or)}}.ax{{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}}.bs li{{display:flex;gap:16px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}}.bs{{margin-top:20px}}.bs>li>b{{font:600 26px Outfit,sans-serif;width:96px;flex:none}}</style>
+<section><div class="in two"><div><h2>{more} in 100 luck-only histories did at least as well</h2><p>Each bar counts fake histories by how many angles survived. The orange bar is where the real one landed.</p><div class=hi>{hist}</div><div class=ax><span>0 survivors</span><span>{(len(H)-1)*bw}+</span></div></div>
+<div><h2>What you pay with no angle at all</h2><p>Return from betting every game blindly at the listed prices. An angle has to climb out of this first.</p><ul class=bs>{base}</ul></div></div></section>
+<style>.ld{{background:var(--soft)}}.fl{{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}}button{{font:600 16px Inter,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--mut);border-radius:22px;background:none;color:inherit;cursor:pointer}}button[aria-pressed=true]{{background:var(--ink);color:var(--bg)}}button:focus-visible{{outline:3px solid var(--or);outline-offset:2px}}
+.ls li{{display:grid;grid-template-columns:minmax(0,1fr) 130px 130px 150px;gap:16px;padding:14px 0;border-top:1px solid var(--ln);align-items:center}}.ls li[hidden]{{display:none}}.ls p{{margin:0}}.ls p b{{font:600 20px Outfit,sans-serif}}.sp{{display:flex;height:46px;gap:2px;background:linear-gradient(var(--mut),var(--mut)) 0 50%/100% 1px no-repeat}}.sp i{{flex:1;height:var(--h);background:var(--sky);align-self:flex-start;margin-top:calc(23px - var(--h)*.46)}}.sp i{{height:calc(var(--h)*1);position:relative}}.sp i.d{{background:var(--or)}}@media(max-width:760px){{.ls li{{grid-template-columns:1fr 1fr;gap:8px 16px}}.ls li>div{{grid-column:1/-1}}}}</style>
+<section class=ld><div class=in><h2>The {n} left standing</h2><p>Strongest overall record first. Small bars are units won or lost each {unit}: blue up, orange down.</p><div class=fl>{btn}</div><ul class=ls>{rows or "<li>Nothing survived.</li>"}</ul></div></section>
+<style>.wk li{{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;gap:2px 20px;padding:12px 0;border-top:1px solid var(--ln)}}.wk li small{{grid-row:2}}.wk li span{{grid-row:1/3;grid-column:2}}.wk em{{font-style:normal;font-weight:600;border-bottom:3px solid var(--or);align-self:start}}@media(max-width:560px){{.wk li{{grid-template-columns:1fr}}.wk li>*{{grid-column:1!important;grid-row:auto!important}}.wk em{{justify-self:start}}}}</style>{w}
+<section><div class=in><h2>How it was tested</h2>{notes}</div></section>
+<script>{{const b=[...document.querySelectorAll('[data-f]')],l=[...document.querySelectorAll('[data-m]')];b.forEach(x=>x.addEventListener('click',()=>{{b.forEach(y=>y.setAttribute('aria-pressed',y===x));l.forEach(i=>i.hidden=x.dataset.f!=='All'&&i.dataset.m!==x.dataset.f)}}))}}</script></body></html>'''
+    # signed bars: up from the middle line, down from the middle line
+    doc=doc.replace('align-self:flex-start;margin-top:calc(23px - var(--h)*.46)}.sp i{height:calc(var(--h)*1);position:relative}.sp i.d{','position:relative;top:calc(50% - var(--h))}.sp i.d{top:50%;')
+    open(out,'w',encoding='utf8').write(doc)
+both=os.path.exists('results_nba.json') and os.path.exists('results.json')
+nav='<p><a href="index.html">NFL</a> &nbsp; <a href="nba.html">NBA props</a></p>' if both else ''
+if os.path.exists('results.json'): build('results.json','index.html','NFL','season','2006–2019','2020 to now','''<p>Odds, scores and starters come from nflverse, 2006 on. Every bet is graded at its listed price, never an assumed −110. If your book charges more than these prices, your results would be worse.</p><p>Team form uses only earlier games from the same season. Games from 2020 on were hidden from the search. Weather is left out because the file holds game-time readings, not the forecast you would have had. The starting quarterback is treated as known before kickoff.</p><p>In a fake season each game is decided by chance at its own no-vig price, then goes through the same search and the same checks.</p><p>Not tested: whether the price moves your way after you bet, and whether each angle has a sensible reason. Those need live tracking and your judgment.</p>''',nav)
+if os.path.exists('results_nba.json'): build('results_nba.json','nba.html','NBA prop','month','first two thirds of the season','last third','''<p>Prices are Kalshi’s last two-sided quote before tip, plus an estimated fee. Stats are ESPN box scores. Averages use earlier games only.</p><p>In a fake season each prop is decided by chance at its own fair price, then goes through the same search and checks. A player’s props on one night are assumed to share some luck.</p>''',nav)
