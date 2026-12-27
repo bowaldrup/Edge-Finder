@@ -3245,8 +3245,8 @@
    "market": "Spread",
    "team": "PHI",
    "line": -17.5,
-   "tl": 45.5,
-   "price": -115
+   "tl": 46.5,
+   "price": -110
   },
   {
    "lead": 8,
@@ -3255,8 +3255,8 @@
    "market": "Spread",
    "team": "PHI",
    "line": -17.5,
-   "tl": 45.5,
-   "price": -115
+   "tl": 46.5,
+   "price": -110
   },
   {
    "lead": 12,
@@ -3276,7 +3276,7 @@
    "team": "ATL",
    "line": -2.5,
    "tl": 44.5,
-   "price": 126
+   "price": 115
   },
   {
    "lead": 14,
@@ -3286,7 +3286,7 @@
    "team": "HOU",
    "line": -4.5,
    "tl": 45.5,
-   "price": 184
+   "price": 178
   },
   {
    "lead": 14,
@@ -3295,8 +3295,8 @@
    "market": "Moneyline",
    "team": "PHI",
    "line": -17.5,
-   "tl": 45.5,
-   "price": 980
+   "tl": 46.5,
+   "price": 1060
   },
   {
    "lead": 14,
@@ -3314,9 +3314,9 @@
    "game": "KC at LAC",
    "market": "Moneyline",
    "team": "KC",
-   "line": 8.5,
-   "tl": 46.5,
-   "price": -480
+   "line": 7.5,
+   "tl": 45.5,
+   "price": -446
   },
   {
    "lead": 16,
@@ -3375,8 +3375,8 @@
    "market": "Over",
    "team": "NE",
    "line": -3.5,
-   "tl": 39.5,
-   "price": 100
+   "tl": 38.5,
+   "price": -110
   },
   {
    "lead": 6,
@@ -3404,9 +3404,9 @@
    "game": "PIT at TEN",
    "market": "Over",
    "team": "TEN",
-   "line": -1.5,
-   "tl": 39.5,
-   "price": -105
+   "line": -2.5,
+   "tl": 38.5,
+   "price": -110
   },
   {
    "lead": 5,
@@ -3426,7 +3426,7 @@
    "team": "ATL",
    "line": -2.5,
    "tl": 44.5,
-   "price": -105
+   "price": -110
   },
   {
    "lead": 22,
@@ -3444,9 +3444,9 @@
    "game": "KC at LAC",
    "market": "Under",
    "team": "LAC",
-   "line": -8.5,
-   "tl": 46.5,
-   "price": -115
+   "line": -7.5,
+   "tl": 45.5,
+   "price": -109
   },
   {
    "lead": 22,
@@ -3455,8 +3455,8 @@
    "market": "Under",
    "team": "NE",
    "line": -3.5,
-   "tl": 39.5,
-   "price": -120
+   "tl": 38.5,
+   "price": -109
   },
   {
    "lead": 0,
@@ -3464,9 +3464,9 @@
    "game": "LV at ARI",
    "market": "Under",
    "team": "ARI",
-   "line": -5.5,
-   "tl": 45.5,
-   "price": 100
+   "line": -4.5,
+   "tl": 46.5,
+   "price": -110
   },
   {
    "lead": 0,
@@ -3476,7 +3476,7 @@
    "team": "ATL",
    "line": -2.5,
    "tl": 44.5,
-   "price": -105
+   "price": -110
   },
   {
    "lead": 0,
@@ -3485,8 +3485,8 @@
    "market": "Under",
    "team": "NE",
    "line": -3.5,
-   "tl": 39.5,
-   "price": -120
+   "tl": 38.5,
+   "price": -109
   }
  ],
  "last": "2026-12-27",
