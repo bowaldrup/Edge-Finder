@@ -16,6 +16,11 @@ def run(s, d, nx=None):
         for a in ('h_sp','a_sp','h_ml','a_ml','ov','un'): d[a+'_us'] = d[a]; d[a] = dec(d[a])
     if soc: inv = 1/d[['o_h','o_d','o_a']]; tot = inv.sum(axis=1, skipna=False); d['ph'], d['pd'], d['pa'] = inv.o_h/tot, inv.o_d/tot, inv.o_a/tot; d['mlhold'] = tot-1; d['h_ml'], d['a_ml'] = d.o_h, d.o_a
     else: a, b = 1/d.h_ml, 1/d.a_ml; d['ph'], d['pa'] = a/(a+b), b/(a+b); d['mlhold'] = a+b-1
+    if s in ('mlb','nhl'):
+        # Some feeds list the home team at +1.5 even when it lays 1.5. Covering -1.5 is always less likely than
+        # winning and covering +1.5 always more likely, so the prices say which side the line belongs to.
+        x, y = 1/d.h_sp, 1/d.a_sp; gap = d.ph-x/(x+y); fix = d.line.abs().eq(1.5) & gap.abs().gt(.02) & (np.sign(gap) != np.sign(d.line))
+        d.loc[fix,'line'] *= -1; print(s, 'run/puck line signs repaired:', int(fix.sum()), 'by season', d[fix].groupby('season').size().to_dict())
     d['day'] = pd.to_datetime(d.date); long = []
     for me, op, k in (('home','away',1),('away','home',-1)):
         p = 'h' if k == 1 else 'a'

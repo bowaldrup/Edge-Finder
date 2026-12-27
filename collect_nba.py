@@ -49,8 +49,10 @@ def espn_day(day):
 
 def markets(series, days):
     """Settled markets, live tier then archive, for the wanted days."""
-    out = {}
-    for path, q in (('/markets', dict(status='settled')), ('/historical/markets', {})):
+    out = {}; t0 = int(dt.datetime.combine(min(days), dt.time(), dt.timezone.utc).timestamp())
+    tiers = [('/markets', dict(status='settled', min_settled_ts=t0))]
+    if t0 < ts(get(K+'/historical/cutoff')['market_settled_ts']): tiers.append(('/historical/markets', {}))   # archive only when needed
+    for path, q in tiers:
         cur = ''
         while True:
             r = get(K+path, series_ticker=series, limit=1000, **q, **({'cursor':cur} if cur else {}))
@@ -59,7 +61,7 @@ def markets(series, days):
                 if not x or m.get('floor_strike') is None or m.get('result') not in ('yes','no'): continue
                 d = dt.datetime.strptime(''.join(x.groups()).title(), '%y%b%d').date()
                 if d in days: m['_d'] = d; m['_old'] = path != '/markets'; out.setdefault(m['ticker'], m)
-            cur = r.get('cursor')
+            cur = r.get('cursor'); n = len(r.get('markets', [])); print(path, series, n, flush=True)
             if not cur: break
     return list(out.values())
 def quote(cs, tip):

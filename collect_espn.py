@@ -24,9 +24,11 @@ def side(o, k, top):
 def total(o, k):
     v = num(((o.get('close') or {}).get(k) or {}).get('american')); return v if v is not None else num(o.get(k+'Odds'))
 def parse(items):
-    """First listed book, in BOOKS order, with a usable moneyline or spread. Live prices never count."""
+    """The book with the most bet types properly priced; ties go in BOOKS order. Live prices never count.
+    (Some NHL feeds carry a regulation-time price as the moneyline. fair() rejects it, and another book is used.)"""
     ok = [o for o in items if 'live' not in o['provider']['name'].lower()]
     ok.sort(key=lambda o: BOOKS.index(str(o['provider']['id'])) if str(o['provider']['id']) in BOOKS else 9)
+    best = {}
     for o in ok:
         h, a = o.get('homeTeamOdds') or {}, o.get('awayTeamOdds') or {}; r = dict(book=o['provider']['name'])
         x, y = side(h,'moneyLine','moneyLine'), side(a,'moneyLine','moneyLine')
@@ -35,8 +37,8 @@ def parse(items):
         if fair(x, y) and o.get('spread') is not None: r.update(line=-o['spread'], h_sp=x, a_sp=y)     # positive = home favored
         x, y = total(o,'over'), total(o,'under')
         if fair(x, y) and o.get('overUnder'): r.update(tl=o['overUnder'], ov=x, un=y)
-        if 'h_ml' in r or 'h_sp' in r: return r
-    return {}
+        if len(r) > max(len(best), 1): best = r
+    return best
 def day(sp, lg, extra, d):
     out = []
     for e in get(f'https://site.api.espn.com/apis/site/v2/sports/{sp}/{lg}/scoreboard', dates=d.strftime('%Y%m%d'), limit=500, **extra).get('events', []):
