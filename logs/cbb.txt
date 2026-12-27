@@ -1,1 +1,2 @@
+cbb tracker: logged 0 picks
 cbb games 18724 ideas 1488 real [21, 5, 4, 4] luck [46.8 15.3 11.4 11.1] {'Spread': (38892, -0.045, 0.047), 'Moneyline': (37448, -0.084, 0.042), 'Over': (19486, -0.045, 0.047), 'Under': (19486, -0.046, 0.047)}
