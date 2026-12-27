@@ -1,0 +1,54 @@
+baseline {
+ "Spread": {
+  "bets": 10780,
+  "roi": -0.02587802933583067,
+  "hold": 0.02743383298310957,
+  "ideas": 642
+ },
+ "Moneyline": {
+  "bets": 11030,
+  "roi": -0.03266697720156836,
+  "hold": 0.027864765446448166,
+  "ideas": 642
+ },
+ "Over": {
+  "bets": 5452,
+  "roi": -0.03302778582065099,
+  "hold": 0.02950757476377729,
+  "ideas": 444
+ },
+ "Under": {
+  "bets": 5452,
+  "roi": -0.023363608317880202,
+  "hold": 0.02950757476377729,
+  "ideas": 444
+ }
+}
+ideas 2172
+real [97, 25, 23, 23]
+fake mean [124.088  41.55   37.635  37.366] fake median [121.  40.  36.  35.]
+share fakes >= real [0.857 0.946 0.927 0.924]
+Under ['home team lost last by 14+', 'outdoors'] 477 0.112 215 0.031 2.35
+Moneyline ['better record by .250+', 'indoors'] 336 0.063 219 0.069 2.02
+Over ['total 41 or lower', 'home favorite of 3+'] 540 0.075 166 0.03 1.75
+Spread ['3+ more rest days than opponent', 'total 41 or lower'] 191 0.077 57 0.18 1.64
+Over ['total 41 or lower', 'road team lost last by 14+'] 155 0.131 66 0.046 1.64
+Over ['road team cold (last 3 avg -7)', 'indoors'] 150 0.129 123 0.049 1.6
+Over ['total 41 or lower', 'non-division game'] 621 0.065 209 0.018 1.58
+Over ['total 41 or lower', 'home team hot (last 3 avg +7)'] 181 0.087 47 0.14 1.53
+Spread ['3+ more rest days than opponent', 'cold: last 3 avg margin -7 or worse'] 167 0.055 72 0.175 1.46
+Under ['spread under 3', 'home team lost last by 14+'] 152 0.08 79 0.099 1.36
+Spread ['10+ days rest', 'cold: last 3 avg margin -7 or worse'] 179 0.061 86 0.117 1.34
+Spread ['10+ days rest', 'total 41 or lower'] 205 0.063 65 0.123 1.31
+Spread ['covered none of last 3', 'worse record by .250+'] 277 0.068 133 0.052 1.31
+Moneyline ['at home', 'opponent won last by 14+'] 676 0.052 345 0.037 1.24
+Moneyline ['on the road', '10+ days rest'] 467 0.059 241 0.06 1.2
+Under ['home team cold (last 3 avg -7)', 'a new starting QB'] 168 0.082 116 0.03 1.06
+Over ["line 4+ above both teams' average"] 196 0.054 110 0.066 1.05
+Moneyline ['opponent has new starting QB', 'outdoors'] 476 0.053 281 0.013 1.05
+Over ['total 41 or lower', 'a new starting QB'] 236 0.065 129 0.028 1.02
+Spread ['opponent won last by 14+', 'weeks 1-4'] 176 0.052 112 0.066 1.01
+Under ['total 48+', 'road team hot (last 3 avg +7)'] 215 0.058 143 0.026 0.88
+Moneyline ['opponent won last by 14+', 'weeks 1-4'] 182 0.076 113 0.018 0.72
+Under ['road favorite of 3+', 'night game'] 168 0.059 105 0.012 0.69
+5 [{'lead': 12, 'day': '2026-12-27', 'game': 'JAX at DAL', 'market': 'Spread', 'team': 'DAL', 'line': -3.0, 'tl': 56.5, 'price': -101}, {'lead': 14, 'day': '2026-12-27', 'game': 'SF at KC', 'market': 'Moneyline', 'team': 'SF', 'line': 1.5, 'tl': 47.5, 'price': -123}, {'lead': 16, 'day': '2026-12-27', 'game': 'JAX at DAL', 'market': 'Over', 'team': 'DAL', 'line': -3.0, 'tl': 56.5, 'price': -114}, {'lead': 5, 'day': '2026-12-28', 'game': 'NYG at DET', 'market': 'Over', 'team': 'DET', 'line': 6.0, 'tl': 50.5, 'price': -106}, {'lead': 22, 'day': '2026-12-27', 'game': 'JAX at DAL', 'market': 'Under', 'team': 'DAL', 'line': -3.0, 'tl': 56.5, 'price': -105}]
