@@ -1,3 +1,2 @@
-2026-12-27 0 games, 0 with odds
 cfb tracker: logged 0 picks
-cfb games 3328 ideas 1312 real [19, 0, 0, 0] luck [32.2 11.3  9.8  9.2] {'Spread': (7424, -0.045, 0.048), 'Moneyline': (6656, -0.089, 0.042), 'Over': (3739, -0.025, 0.048), 'Under': (3739, -0.066, 0.048)}
+cfb games 3328 ideas 1312 real [19, 0, 0, 0] luck [30.7 11.   9.4  8.8] {'Spread': (7424, -0.045, 0.048), 'Moneyline': (6656, -0.089, 0.042), 'Over': (3739, -0.025, 0.048), 'Under': (3739, -0.066, 0.048)}
