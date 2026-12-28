@@ -1,1 +1,1 @@
-tracker: graded 0 | open 7
+tracker: graded 7 | open 3
