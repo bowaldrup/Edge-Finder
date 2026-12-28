@@ -1,4 +1,4 @@
 26 upcoming matches
-21826 matches, 21825 with closing odds
+21852 matches, 21851 with closing odds
 soccer tracker: logged 0 picks
-soccer games 21824 ideas 936 real [23, 7, 3, 3] luck [30.6  9.6  4.8  4.7] {'To win': (43648, -0.079, 0.058), 'Draw': (21824, -0.049, 0.058), 'Over': (21823, -0.044, 0.053), 'Under': (21823, -0.064, 0.053)}
+soccer games 21850 ideas 936 real [25, 7, 3, 3] luck [31.1  9.9  4.7  4.7] {'To win': (43700, -0.08, 0.058), 'Draw': (21850, -0.049, 0.058), 'Over': (21849, -0.044, 0.053), 'Under': (21849, -0.063, 0.053)}
