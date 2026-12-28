@@ -3243,8 +3243,8 @@
    "market": "Spread",
    "team": "PHI",
    "line": -17.5,
-   "tl": 44.5,
-   "price": -110
+   "tl": 42.5,
+   "price": -116
   },
   {
    "lead": 8,
@@ -3253,8 +3253,8 @@
    "market": "Spread",
    "team": "PHI",
    "line": -17.5,
-   "tl": 44.5,
-   "price": -110
+   "tl": 42.5,
+   "price": -116
   },
   {
    "lead": 13,
@@ -3264,7 +3264,7 @@
    "team": "ATL",
    "line": -3.0,
    "tl": 44.5,
-   "price": 135
+   "price": 134
   },
   {
    "lead": 14,
@@ -3273,8 +3273,8 @@
    "market": "Moneyline",
    "team": "HOU",
    "line": -3.5,
-   "tl": 45.5,
-   "price": 153
+   "tl": 42.5,
+   "price": 151
   },
   {
    "lead": 14,
@@ -3283,8 +3283,8 @@
    "market": "Moneyline",
    "team": "PHI",
    "line": -17.5,
-   "tl": 44.5,
-   "price": 1020
+   "tl": 42.5,
+   "price": 950
   },
   {
    "lead": 1,
@@ -3292,9 +3292,9 @@
    "game": "KC at LAC",
    "market": "Moneyline",
    "team": "KC",
-   "line": 7.5,
+   "line": 7.0,
    "tl": 43.5,
-   "price": -395
+   "price": -346
   },
   {
    "lead": 2,
@@ -3303,8 +3303,8 @@
    "market": "Over",
    "team": "CLE",
    "line": 4.5,
-   "tl": 39.5,
-   "price": -113
+   "tl": 40.5,
+   "price": -103
   },
   {
    "lead": 4,
@@ -3313,8 +3313,8 @@
    "market": "Over",
    "team": "CLE",
    "line": 4.5,
-   "tl": 39.5,
-   "price": -113
+   "tl": 40.5,
+   "price": -103
   },
   {
    "lead": 7,
@@ -3322,7 +3322,7 @@
    "game": "MIN at NYJ",
    "market": "Over",
    "team": "NYJ",
-   "line": -3.5,
+   "line": -4.5,
    "tl": 37.5,
    "price": -112
   },
@@ -3333,8 +3333,8 @@
    "market": "Over",
    "team": "CLE",
    "line": 4.5,
-   "tl": 39.5,
-   "price": -113
+   "tl": 40.5,
+   "price": -103
   },
   {
    "lead": 6,
@@ -3352,7 +3352,7 @@
    "game": "MIN at NYJ",
    "market": "Over",
    "team": "NYJ",
-   "line": -3.5,
+   "line": -4.5,
    "tl": 37.5,
    "price": -112
   },
@@ -3373,8 +3373,8 @@
    "market": "Over",
    "team": "TEN",
    "line": -1.5,
-   "tl": 38.5,
-   "price": -105
+   "tl": 37.5,
+   "price": -114
   },
   {
    "lead": 5,
@@ -3382,7 +3382,7 @@
    "game": "NYG at DET",
    "market": "Over",
    "team": "DET",
-   "line": 6.5,
+   "line": 7.0,
    "tl": 50.5,
    "price": -111
   },
@@ -3392,9 +3392,9 @@
    "game": "KC at LAC",
    "market": "Under",
    "team": "LAC",
-   "line": -7.5,
+   "line": -7.0,
    "tl": 43.5,
-   "price": -106
+   "price": -113
   },
   {
    "lead": 21,
@@ -3412,7 +3412,7 @@
    "game": "LV at ARI",
    "market": "Under",
    "team": "ARI",
-   "line": -6.0,
+   "line": -5.5,
    "tl": 46.5,
    "price": -110
   },
@@ -3424,7 +3424,7 @@
    "team": "ATL",
    "line": -3.0,
    "tl": 44.5,
-   "price": -110
+   "price": -105
   },
   {
    "lead": 0,
