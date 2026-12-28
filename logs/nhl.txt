@@ -1,4 +1,3 @@
-2026-12-27 7 games, 7 with odds
 nhl run/puck line signs repaired: 1 by season {2024: 1}
-nhl tracker: logged 2 picks
-nhl games 4814 ideas 1392 real [54, 7, 3, 3] luck [35.1 11.7  6.8  6.7] {'Puck line': (9626, -0.051, 0.048), 'Moneyline': (9628, -0.044, 0.041), 'Over': (4814, -0.052, 0.044), 'Under': (4814, -0.031, 0.044)}
+nhl tracker: logged 0 picks
+nhl games 4814 ideas 1392 real [54, 7, 3, 3] luck [34.5 11.5  6.7  6.7] {'Puck line': (9626, -0.051, 0.048), 'Moneyline': (9628, -0.044, 0.041), 'Over': (4814, -0.052, 0.044), 'Under': (4814, -0.031, 0.044)}
