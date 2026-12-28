@@ -1,53 +1,158 @@
 2026-10-20 to 2026-10-26
 /markets KXNBAPTS 0
 /historical/markets KXNBAPTS 33748
-Traceback (most recent call last):
-  File "/home/runner/work/Edge-Finder/Edge-Finder/collect_nba.py", line 118, in <module>
-    if __name__ == '__main__': main(dt.date.fromisoformat(sys.argv[1] if len(sys.argv) > 1 else '2026-10-20'))
-                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Edge-Finder/Edge-Finder/collect_nba.py", line 85, in main
-    for i in range(0, len(days), 7): chunk(days[i:i+7])     # saved weekly, so a timeout loses little
-                                     ^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Edge-Finder/Edge-Finder/collect_nba.py", line 103, in chunk
-    with ThreadPoolExecutor(6) as ex: cs.update(ex.map(one, [w for w in want if w[0]['_old']]))
-                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
-    yield _result_or_cancel(fs.pop())
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
-    return fut.result(timeout)
-           ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 456, in result
-    return self.__get_result()
-           ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
-    raise self._exception
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/concurrent/futures/thread.py", line 59, in run
-    result = self.fn(*self.args, **self.kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Edge-Finder/Edge-Finder/collect_nba.py", line 102, in one
-    def one(w): return w[0]['ticker'], get(f"{K}/historical/markets/{w[0]['ticker']}/candlesticks", start_ts=w[2]-1800, end_ts=w[2], period_interval=1).get('candlesticks', [])
-                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/Edge-Finder/Edge-Finder/collect_nba.py", line 16, in get
-    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'edge-finder'}), timeout=30) as r: return json.load(r)
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 215, in urlopen
-    return opener.open(url, data, timeout)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 521, in open
-    response = meth(req, response)
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 630, in http_response
-    response = self.parent.error(
-               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 559, in error
-    return self._call_chain(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 492, in _call_chain
-    result = func(*args)
-             ^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/urllib/request.py", line 639, in http_error_default
-    raise HTTPError(req.full_url, code, msg, hdrs, fp)
-urllib.error.HTTPError: HTTP Error 429: Too Many Requests
-Run collect_nba.py first.
-FAILED
+PTS 2413 archive price histories to fetch
+PTS 622 priced props
+/markets KXNBAREB 0
+/historical/markets KXNBAREB 33903
+REB 2632 archive price histories to fetch
+REB 596 priced props
+/markets KXNBAAST 0
+/historical/markets KXNBAAST 26257
+AST 2085 archive price histories to fetch
+AST 539 priced props
+/markets KXNBA3PT 0
+/historical/markets KXNBA3PT 28139
+FG3 2709 archive price histories to fetch
+FG3 537 priced props
+1177 player-games; 0 names with props but no box score (see data/unmatched.csv)
+2026-10-27 to 2026-11-02
+/markets KXNBAPTS 0
+/historical/markets KXNBAPTS 33748
+PTS 2569 archive price histories to fetch
+PTS 676 priced props
+/markets KXNBAREB 0
+/historical/markets KXNBAREB 33903
+REB 2816 archive price histories to fetch
+REB 642 priced props
+/markets KXNBAAST 0
+/historical/markets KXNBAAST 26257
+AST 2189 archive price histories to fetch
+AST 565 priced props
+/markets KXNBA3PT 0
+/historical/markets KXNBA3PT 28139
+FG3 2971 archive price histories to fetch
+FG3 583 priced props
+1227 player-games; 0 names with props but no box score (see data/unmatched.csv)
+2026-11-03 to 2026-11-09
+/markets KXNBAPTS 2077
+/historical/markets KXNBAPTS 33748
+PTS 1303 archive price histories to fetch
+PTS 677 priced props
+/markets KXNBAREB 2345
+/historical/markets KXNBAREB 33903
+REB 1526 archive price histories to fetch
+REB 642 priced props
+/markets KXNBAAST 1735
+/historical/markets KXNBAAST 26257
+AST 1078 archive price histories to fetch
+AST 519 priced props
+/markets KXNBA3PT 2382
+/historical/markets KXNBA3PT 28139
+FG3 1484 archive price histories to fetch
+FG3 542 priced props
+1064 player-games; 0 names with props but no box score (see data/unmatched.csv)
+2026-11-10 to 2026-11-16
+/markets KXNBAPTS 4379
+/historical/markets KXNBAPTS 33748
+PTS 0 archive price histories to fetch
+PTS 735 priced props
+/markets KXNBAREB 4739
+/historical/markets KXNBAREB 33903
+REB 0 archive price histories to fetch
+REB 694 priced props
+/markets KXNBAAST 3507
+/historical/markets KXNBAAST 26257
+AST 0 archive price histories to fetch
+AST 597 priced props
+/markets KXNBA3PT 4840
+/historical/markets KXNBA3PT 28139
+FG3 0 archive price histories to fetch
+FG3 618 priced props
+1136 player-games; 0 names with props but no box score (see data/unmatched.csv)
+2026-11-17 to 2026-11-23
+/markets KXNBAPTS 4215
+PTS 0 archive price histories to fetch
+PTS 750 priced props
+/markets KXNBAREB 4464
+REB 0 archive price histories to fetch
+REB 721 priced props
+/markets KXNBAAST 3408
+AST 0 archive price histories to fetch
+AST 633 priced props
+/markets KXNBA3PT 4541
+FG3 0 archive price histories to fetch
+FG3 619 priced props
+1151 player-games; 0 names with props but no box score (see data/unmatched.csv)
+2026-11-24 to 2026-11-30
+/markets KXNBAPTS 4249
+PTS 0 archive price histories to fetch
+PTS 622 priced props
+/markets KXNBAREB 4520
+REB 0 archive price histories to fetch
+REB 597 priced props
+/markets KXNBAAST 3516
+AST 0 archive price histories to fetch
+AST 537 priced props
+/markets KXNBA3PT 4669
+FG3 0 archive price histories to fetch
+FG3 542 priced props
+951 player-games; 0 names with props but no box score (see data/unmatched.csv)
+2026-12-01 to 2026-12-07
+/markets KXNBAPTS 2704
+PTS 0 archive price histories to fetch
+PTS 528 priced props
+/markets KXNBAREB 2895
+REB 0 archive price histories to fetch
+REB 514 priced props
+/markets KXNBAAST 2233
+AST 0 archive price histories to fetch
+AST 459 priced props
+/markets KXNBA3PT 2941
+FG3 0 archive price histories to fetch
+FG3 453 priced props
+787 player-games; 0 names with props but no box score (see data/unmatched.csv)
+2026-12-08 to 2026-12-14
+/markets KXNBAPTS 3473
+PTS 0 archive price histories to fetch
+PTS 579 priced props
+/markets KXNBAREB 3704
+REB 0 archive price histories to fetch
+REB 566 priced props
+/markets KXNBAAST 2846
+AST 0 archive price histories to fetch
+AST 512 priced props
+/markets KXNBA3PT 3716
+FG3 0 archive price histories to fetch
+FG3 500 priced props
+892 player-games; 0 names with props but no box score (see data/unmatched.csv)
+2026-12-15 to 2026-12-21
+/markets KXNBAPTS 4742
+PTS 0 archive price histories to fetch
+PTS 746 priced props
+/markets KXNBAREB 5003
+REB 0 archive price histories to fetch
+REB 724 priced props
+/markets KXNBAAST 3892
+AST 0 archive price histories to fetch
+AST 646 priced props
+/markets KXNBA3PT 5014
+FG3 0 archive price histories to fetch
+FG3 621 priced props
+1154 player-games; 0 names with props but no box score (see data/unmatched.csv)
+2026-12-22 to 2026-12-25
+/markets KXNBAPTS 2462
+PTS 0 archive price histories to fetch
+PTS 323 priced props
+/markets KXNBAREB 2582
+REB 0 archive price histories to fetch
+REB 311 priced props
+/markets KXNBAAST 2019
+AST 0 archive price histories to fetch
+AST 287 priced props
+/markets KXNBA3PT 2578
+FG3 0 archive price histories to fetch
+FG3 273 priced props
+517 player-games; 0 names with props but no box score (see data/unmatched.csv)
+matched 22847, unmatched 0, box score disagrees with settlement on 23 (dropped)
+ideas 428 real [4, 1, 0, 0] luck [1.99  0.535 0.45  0.45 ]
