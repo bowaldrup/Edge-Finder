@@ -1,2 +1,3 @@
-cbb tracker: logged 0 picks
-cbb games 18724 ideas 1488 real [22, 2, 1, 1] luck [46.5 15.2 10.9 10.7] {'Spread': (38892, -0.045, 0.047), 'Moneyline': (37448, -0.084, 0.042), 'Over': (19486, -0.045, 0.047), 'Under': (19486, -0.046, 0.047)}
+2026-12-28 35 games, 11 with odds
+cbb tracker: logged 1 picks
+cbb games 18731 ideas 1488 real [22, 3, 2, 2] luck [45.7 15.5 11.3 11. ] {'Spread': (38914, -0.045, 0.047), 'Moneyline': (37462, -0.085, 0.042), 'Over': (19497, -0.045, 0.047), 'Under': (19497, -0.046, 0.047)}
