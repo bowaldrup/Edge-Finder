@@ -1,3 +1,16 @@
-Nothing new.
-matched 23248, unmatched 0, box score disagrees with settlement on 24 (dropped)
-ideas 428 real [4, 1, 0, 0] luck [1.92  0.46  0.335 0.335]
+2026-12-27 to 2026-12-27
+/markets KXNBAPTS 1189
+PTS 0 archive price histories to fetch
+PTS 153 priced props
+/markets KXNBAREB 1266
+REB 0 archive price histories to fetch
+REB 147 priced props
+/markets KXNBAAST 946
+AST 0 archive price histories to fetch
+AST 122 priced props
+/markets KXNBA3PT 1176
+FG3 0 archive price histories to fetch
+FG3 113 priced props
+264 player-games; 0 names with props but no box score (see data/unmatched.csv)
+matched 23783, unmatched 0, box score disagrees with settlement on 24 (dropped)
+ideas 428 real [4, 2, 0, 0] luck [1.94  0.435 0.33  0.33 ]
