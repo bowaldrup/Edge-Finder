@@ -3244,18 +3244,8 @@
    "market": "Spread",
    "team": "PHI",
    "line": -16.5,
-   "tl": 40.5,
-   "price": -101
-  },
-  {
-   "lead": 11,
-   "day": "2027-01-03",
-   "game": "PHI at SF",
-   "market": "Spread",
-   "team": "PHI",
-   "line": -16.5,
-   "tl": 40.5,
-   "price": -101
+   "tl": 41.5,
+   "price": -106
   },
   {
    "lead": 8,
@@ -3264,18 +3254,8 @@
    "market": "Spread",
    "team": "PHI",
    "line": -16.5,
-   "tl": 40.5,
-   "price": -101
-  },
-  {
-   "lead": 3,
-   "day": "2027-01-03",
-   "game": "PHI at SF",
-   "market": "Spread",
-   "team": "PHI",
-   "line": -16.5,
-   "tl": 40.5,
-   "price": -101
+   "tl": 41.5,
+   "price": -106
   },
   {
    "lead": 13,
@@ -3283,9 +3263,9 @@
    "game": "NO at ATL",
    "market": "Moneyline",
    "team": "ATL",
-   "line": -3.0,
+   "line": -2.5,
    "tl": 44.5,
-   "price": 134
+   "price": 119
   },
   {
    "lead": 14,
@@ -3295,7 +3275,7 @@
    "team": "HOU",
    "line": -3.5,
    "tl": 41.5,
-   "price": 141
+   "price": 147
   },
   {
    "lead": 14,
@@ -3304,8 +3284,8 @@
    "market": "Moneyline",
    "team": "PHI",
    "line": -16.5,
-   "tl": 40.5,
-   "price": 930
+   "tl": 41.5,
+   "price": 960
   },
   {
    "lead": 1,
@@ -3315,7 +3295,7 @@
    "team": "KC",
    "line": 7.5,
    "tl": 43.5,
-   "price": -390
+   "price": -406
   },
   {
    "lead": 2,
@@ -3323,17 +3303,7 @@
    "game": "IND at CLE",
    "market": "Over",
    "team": "CLE",
-   "line": 4.5,
-   "tl": 40.5,
-   "price": -115
-  },
-  {
-   "lead": 2,
-   "day": "2027-01-03",
-   "game": "PHI at SF",
-   "market": "Over",
-   "team": "SF",
-   "line": 16.5,
+   "line": 5.5,
    "tl": 40.5,
    "price": -115
   },
@@ -3343,7 +3313,7 @@
    "game": "IND at CLE",
    "market": "Over",
    "team": "CLE",
-   "line": 4.5,
+   "line": 5.5,
    "tl": 40.5,
    "price": -115
   },
@@ -3354,8 +3324,8 @@
    "market": "Over",
    "team": "NYJ",
    "line": -4.5,
-   "tl": 37.5,
-   "price": -112
+   "tl": 38.5,
+   "price": -106
   },
   {
    "lead": 5,
@@ -3363,7 +3333,7 @@
    "game": "IND at CLE",
    "market": "Over",
    "team": "CLE",
-   "line": 4.5,
+   "line": 5.5,
    "tl": 40.5,
    "price": -115
   },
@@ -3373,7 +3343,7 @@
    "game": "DEN at NE",
    "market": "Over",
    "team": "NE",
-   "line": -3.0,
+   "line": -2.5,
    "tl": 38.5,
    "price": -110
   },
@@ -3384,18 +3354,8 @@
    "market": "Over",
    "team": "NYJ",
    "line": -4.5,
-   "tl": 37.5,
-   "price": -112
-  },
-  {
-   "lead": 5,
-   "day": "2027-01-03",
-   "game": "PHI at SF",
-   "market": "Over",
-   "team": "SF",
-   "line": 16.5,
-   "tl": 40.5,
-   "price": -115
+   "tl": 38.5,
+   "price": -106
   },
   {
    "lead": 5,
@@ -3413,9 +3373,29 @@
    "game": "PIT at TEN",
    "market": "Over",
    "team": "TEN",
-   "line": -1.5,
-   "tl": 37.5,
-   "price": -114
+   "line": -2.5,
+   "tl": 38.5,
+   "price": -106
+  },
+  {
+   "lead": 9,
+   "day": "2027-01-03",
+   "game": "NO at ATL",
+   "market": "Under",
+   "team": "ATL",
+   "line": -2.5,
+   "tl": 44.5,
+   "price": -105
+  },
+  {
+   "lead": 9,
+   "day": "2027-01-03",
+   "game": "DEN at NE",
+   "market": "Under",
+   "team": "NE",
+   "line": -2.5,
+   "tl": 38.5,
+   "price": -110
   },
   {
    "lead": 21,
@@ -3425,17 +3405,7 @@
    "team": "LAC",
    "line": -7.5,
    "tl": 43.5,
-   "price": -113
-  },
-  {
-   "lead": 21,
-   "day": "2027-01-03",
-   "game": "DEN at NE",
-   "market": "Under",
-   "team": "NE",
-   "line": -3.0,
-   "tl": 38.5,
-   "price": -110
+   "price": -114
   },
   {
    "lead": 0,
@@ -3453,7 +3423,7 @@
    "game": "NO at ATL",
    "market": "Under",
    "team": "ATL",
-   "line": -3.0,
+   "line": -2.5,
    "tl": 44.5,
    "price": -105
   },
@@ -3463,7 +3433,7 @@
    "game": "DEN at NE",
    "market": "Under",
    "team": "NE",
-   "line": -3.0,
+   "line": -2.5,
    "tl": 38.5,
    "price": -110
   }
