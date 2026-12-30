@@ -1,3 +1,3 @@
-2026-12-28 2 games, 2 with odds
+2026-12-29 3 games, 3 with odds
 cfb tracker: logged 0 picks
-cfb games 3330 ideas 1312 real [19, 0, 0, 0] luck [30.2 10.6  9.   8.4] {'Spread': (7428, -0.045, 0.048), 'Moneyline': (6660, -0.089, 0.042), 'Over': (3741, -0.025, 0.048), 'Under': (3741, -0.066, 0.048)}
+cfb games 3333 ideas 1312 real [16, 0, 0, 0] luck [30.6 11.   9.4  8.9] {'Spread': (7434, -0.045, 0.048), 'Moneyline': (6666, -0.089, 0.042), 'Over': (3744, -0.025, 0.048), 'Under': (3744, -0.066, 0.048)}
