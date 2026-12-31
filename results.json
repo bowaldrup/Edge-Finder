@@ -3248,6 +3248,26 @@
    "price": -106
   },
   {
+   "lead": 11,
+   "day": "2027-01-04",
+   "game": "HOU at GB",
+   "market": "Spread",
+   "team": "GB",
+   "line": 3.5,
+   "tl": 40.5,
+   "price": -107
+  },
+  {
+   "lead": 11,
+   "day": "2027-01-04",
+   "game": "HOU at GB",
+   "market": "Spread",
+   "team": "HOU",
+   "line": -3.5,
+   "tl": 40.5,
+   "price": -112
+  },
+  {
    "lead": 8,
    "day": "2027-01-03",
    "game": "PHI at SF",
@@ -3264,8 +3284,8 @@
    "market": "Moneyline",
    "team": "ATL",
    "line": -2.5,
-   "tl": 44.5,
-   "price": 119
+   "tl": 45.5,
+   "price": 112
   },
   {
    "lead": 14,
@@ -3274,8 +3294,8 @@
    "market": "Moneyline",
    "team": "HOU",
    "line": -3.5,
-   "tl": 41.5,
-   "price": 147
+   "tl": 40.5,
+   "price": 146
   },
   {
    "lead": 14,
@@ -3285,7 +3305,7 @@
    "team": "PHI",
    "line": -16.5,
    "tl": 41.5,
-   "price": 960
+   "price": 980
   },
   {
    "lead": 1,
@@ -3294,28 +3314,18 @@
    "market": "Moneyline",
    "team": "KC",
    "line": 7.5,
-   "tl": 43.5,
-   "price": -406
+   "tl": 44.5,
+   "price": -410
   },
   {
    "lead": 2,
-   "day": "2027-01-03",
-   "game": "IND at CLE",
+   "day": "2027-01-04",
+   "game": "HOU at GB",
    "market": "Over",
-   "team": "CLE",
-   "line": 5.5,
+   "team": "GB",
+   "line": 3.5,
    "tl": 40.5,
-   "price": -115
-  },
-  {
-   "lead": 4,
-   "day": "2027-01-03",
-   "game": "IND at CLE",
-   "market": "Over",
-   "team": "CLE",
-   "line": 5.5,
-   "tl": 40.5,
-   "price": -115
+   "price": -117
   },
   {
    "lead": 6,
@@ -3323,19 +3333,19 @@
    "game": "MIN at NYJ",
    "market": "Over",
    "team": "NYJ",
-   "line": -4.5,
+   "line": -3.5,
    "tl": 38.5,
    "price": -106
   },
   {
    "lead": 5,
-   "day": "2027-01-03",
-   "game": "IND at CLE",
+   "day": "2027-01-04",
+   "game": "HOU at GB",
    "market": "Over",
-   "team": "CLE",
-   "line": 5.5,
+   "team": "GB",
+   "line": 3.5,
    "tl": 40.5,
-   "price": -115
+   "price": -117
   },
   {
    "lead": 5,
@@ -3345,7 +3355,7 @@
    "team": "NE",
    "line": -2.5,
    "tl": 38.5,
-   "price": -110
+   "price": -119
   },
   {
    "lead": 5,
@@ -3353,7 +3363,7 @@
    "game": "MIN at NYJ",
    "market": "Over",
    "team": "NYJ",
-   "line": -4.5,
+   "line": -3.5,
    "tl": 38.5,
    "price": -106
   },
@@ -3384,8 +3394,8 @@
    "market": "Under",
    "team": "ATL",
    "line": -2.5,
-   "tl": 44.5,
-   "price": -105
+   "tl": 45.5,
+   "price": -113
   },
   {
    "lead": 9,
@@ -3395,7 +3405,7 @@
    "team": "NE",
    "line": -2.5,
    "tl": 38.5,
-   "price": -110
+   "price": -101
   },
   {
    "lead": 21,
@@ -3404,8 +3414,8 @@
    "market": "Under",
    "team": "LAC",
    "line": -7.5,
-   "tl": 43.5,
-   "price": -114
+   "tl": 44.5,
+   "price": -117
   },
   {
    "lead": 0,
@@ -3415,7 +3425,7 @@
    "team": "ARI",
    "line": -5.5,
    "tl": 46.5,
-   "price": -110
+   "price": -105
   },
   {
    "lead": 0,
@@ -3424,8 +3434,8 @@
    "market": "Under",
    "team": "ATL",
    "line": -2.5,
-   "tl": 44.5,
-   "price": -105
+   "tl": 45.5,
+   "price": -113
   },
   {
    "lead": 0,
@@ -3435,7 +3445,7 @@
    "team": "NE",
    "line": -2.5,
    "tl": 38.5,
-   "price": -110
+   "price": -101
   }
  ],
  "last": "2026-12-28",
