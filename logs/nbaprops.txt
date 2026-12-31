@@ -1,16 +1,16 @@
-2026-12-28 to 2026-12-28
-/markets KXNBAPTS 1318
+2026-12-29 to 2026-12-29
+/markets KXNBAPTS 1127
 PTS 0 archive price histories to fetch
-PTS 58 priced props
-/markets KXNBAREB 1391
+PTS 126 priced props
+/markets KXNBAREB 1158
 REB 0 archive price histories to fetch
-REB 56 priced props
-/markets KXNBAAST 1056
+REB 118 priced props
+/markets KXNBAAST 937
 AST 0 archive price histories to fetch
-AST 48 priced props
-/markets KXNBA3PT 1381
+AST 112 priced props
+/markets KXNBA3PT 1223
 FG3 0 archive price histories to fetch
-FG3 45 priced props
-94 player-games; 0 names with props but no box score (see data/unmatched.csv)
-matched 23990, unmatched 0, box score disagrees with settlement on 24 (dropped)
-ideas 428 real [4, 3, 1, 1] luck [1.825 0.495 0.375 0.375]
+FG3 117 priced props
+201 player-games; 0 names with props but no box score (see data/unmatched.csv)
+matched 24463, unmatched 0, box score disagrees with settlement on 24 (dropped)
+ideas 428 real [4, 3, 1, 1] luck [1.835 0.44  0.335 0.335]
