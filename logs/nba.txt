@@ -1,3 +1,3 @@
-2026-12-30 6 games, 6 with odds
+2026-12-31 9 games, 9 with odds
 nba tracker: logged 0 picks
-nba games 4454 ideas 1480 real [8, 0, 0, 0] luck [33.6 10.8  8.8  8.5] {'Spread': (8878, -0.046, 0.047), 'Moneyline': (8908, -0.058, 0.043), 'Over': (4442, -0.041, 0.047), 'Under': (4442, -0.05, 0.047)}
+nba games 4463 ideas 1480 real [8, 0, 0, 0] luck [33.9 11.4  9.1  8.8] {'Spread': (8896, -0.046, 0.047), 'Moneyline': (8926, -0.058, 0.043), 'Over': (4451, -0.039, 0.047), 'Under': (4451, -0.051, 0.047)}
